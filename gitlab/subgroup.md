@@ -124,11 +124,11 @@ No subgroup-level variables. All CI/CD variables are defined at the root group l
 
 ### Duplicate packages
 
-Inherits root group policy — all duplicates disabled.
+Inherits root group policy - all duplicates disabled.
 
 ### Package forwarding
 
-Inherits root group policy — all forwarding disabled.
+Inherits root group policy - all forwarding disabled.
 
 ### Dependency Proxy
 

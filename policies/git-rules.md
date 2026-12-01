@@ -6,7 +6,7 @@ To maintain a clean, searchable, and automatable history, all Zairakai projects 
 
 ---
 
-## 📝 Commit Message Convention
+## Commit Message Convention
 
 ### Format
 
@@ -19,7 +19,7 @@ To maintain a clean, searchable, and automatable history, all Zairakai projects 
 ```
 
 - **Subject**: max **50 characters** of text after `type(scope): #TICKET ` (Pro Git: "no more than about 50"; the type, the scope and the ticket do not count), the commit summary visible in logs
-- **Second line**: always **blank** — separates subject from body
+- **Second line**: always **blank** - separates subject from body
 - **Body and footer**: lines wrapped at **72 characters** (Pro Git: "about 72")
 - **type** and **scope**: always lowercase
 
@@ -38,11 +38,11 @@ docs(readme): #31 update installation instructions
 | **feat** | A new feature or significant change. |
 | **fix** | A bug fix. |
 | **docs** | Documentation changes only. |
-| **style** | Formatting, missing semi-colons — no logic change. |
+| **style** | Formatting, missing semi-colons - no logic change. |
 | **refactor** | Code change that neither fixes a bug nor adds a feature. |
 | **perf** | A code change that improves performance. |
-| **test** | Adding or correcting tests — no production code change. |
-| **chore** | Build tasks, package configs — no production code change. |
+| **test** | Adding or correcting tests - no production code change. |
+| **chore** | Build tasks, package configs - no production code change. |
 | **ci** | Changes to CI configuration files and scripts. |
 | **build** | Changes to the build system (Vite, Webpack, Makefile…). |
 
@@ -62,12 +62,12 @@ Omit scope when the change is global or hard to assign to a single area.
 
 ---
 
-## 📖 Commit Body
+## Commit Body
 
 The body is **optional** for simple changes, **mandatory** for complex ones.
 
 - Write in the **imperative, present tense**: "add" not "added", "fix" not "fixed"
-- Explain the **motivation** for the change — what problem does it solve?
+- Explain the **motivation** for the change - what problem does it solve?
 - Contrast with previous behavior when relevant
 
 ```bash
@@ -82,11 +82,11 @@ Previously, callers had to manage driver-specific serialization manually.
 
 ---
 
-## 🔖 Commit Footer
+## Commit Footer
 
 ### Closing issues
 
-Reference resolved issues in the footer — GitLab will automatically close them on merge:
+Reference resolved issues in the footer - GitLab will automatically close them on merge:
 
 ```bash
 Closes #234
@@ -128,15 +128,15 @@ be updated to parse the JSON body.
 
 ---
 
-## 🌿 Branching Strategy
+## Branching Strategy
 
 | Direct push | Branch | Purpose |
 | :--: | :--- | :--- |
 | ❌ | **`main`** | Production-ready code. Merged via MR only. |
 | ❌ | **`develop`** | Integration branch. Merged into `main` via MR only. |
-| ✅ | **`feature/#TICKET-name`** | New features or improvements — branched from `develop`. |
-| ✅ | **`fix/#TICKET-name`** | Bug fixes — branched from `develop`. |
-| ✅ | **`hotfix/#TICKET-name`** | Urgent production fixes — branched from `main`. |
+| ✅ | **`feature/#TICKET-name`** | New features or improvements - branched from `develop`. |
+| ✅ | **`fix/#TICKET-name`** | Bug fixes - branched from `develop`. |
+| ✅ | **`hotfix/#TICKET-name`** | Urgent production fixes - branched from `main`. |
 
 ### Branch Naming
 
@@ -152,7 +152,7 @@ hotfix/#99-critical-xss-vulnerability
 
 ---
 
-## 🚧 Work In Progress (WIP)
+## Work In Progress (WIP)
 
 When a branch is not ready for review, prefix the Merge Request title with `Draft:` in GitLab. This prevents accidental merges and signals that the work is still in progress.
 
@@ -162,26 +162,26 @@ Draft: feat(auth): #102 add OAuth2 provider support
 
 - **Do not** open a non-draft MR for unfinished work
 - Remove the `Draft:` prefix only when the branch is ready for review and all quality gates pass
-- A WIP commit **must** still follow the Conventional Commits format — no `wip: stuff` commits
+- A WIP commit **must** still follow the Conventional Commits format - no `wip: stuff` commits
 
 ---
 
-## 🏷️ Tags & Releases
+## Tags & Releases
 
-Version tags (`1.2.3`) are **reserved for maintainers** — contributors must not push tags. Any tag pushed by a non-maintainer will be deleted.
+Version tags (`1.2.3`) are **reserved for maintainers** - contributors must not push tags. Any tag pushed by a non-maintainer will be deleted.
 
 The full tagging and release process is defined in [Versioning][versioning].
 
 ---
 
-## 🛠️ Automated Enforcement
+## Automated Enforcement
 
 Most projects include a `commit-msg` hook (deployed by `dev-tools`) that validates the commit format before the commit is created. If your commit is rejected:
 
 1. Check the format against the rules above
 2. Re-run: `git commit -m "type(scope): #TICKET subject"`
 
-The `pre-push` hook runs the quality gate before pushing — no broken code reaches the remote.
+The `pre-push` hook runs the quality gate before pushing - no broken code reaches the remote.
 
 ---
 

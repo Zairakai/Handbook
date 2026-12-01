@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Coding Standards][standards]** › PHP
 
-Standards PHP purs applicables à **tout projet PHP** dans l'écosystème Zairakai — packages Composer, librairies, applications.
+Standards PHP purs applicables à **tout projet PHP** dans l'écosystème Zairakai - packages Composer, librairies, applications.
 
 ---
 
@@ -20,13 +20,13 @@ The configuration of each tool is in `config/dev-tools/`. The root holds only wh
 
 ---
 
-## Pint — Code Style
+## Pint - Code Style
 
 Pint enforces the **Laravel coding standard** (PSR-12 extended) on all PHP files.
 
 ```bash
-make cs        # Check — lists violations without fixing
-make cs:fix    # Fix — applies all corrections automatically
+make cs        # Check - lists violations without fixing
+make cs:fix    # Fix - applies all corrections automatically
 ```
 
 ### Key Rules
@@ -110,7 +110,7 @@ PHPStan (`phpstan-strict-rules`) and PHPInsights both report these. Each one hid
 
 ---
 
-## PHPStan — Static Analysis
+## PHPStan - Static Analysis
 
 PHPStan runs at **level max** across all projects. No exceptions.
 
@@ -136,16 +136,16 @@ The `phpstan.neon` at the root is thin, for the editor: it includes `config/dev-
 
 ### Baseline Policy
 
-`config/dev-tools/baseline.neon` acknowledges pre-existing errors during migrations only. **New errors are never added to the baseline** — they must be fixed.
+`config/dev-tools/baseline.neon` acknowledges pre-existing errors during migrations only. **New errors are never added to the baseline** - they must be fixed.
 
 ---
 
-## Rector — Modernization
+## Rector - Modernization
 
 Rector automates refactoring to the target PHP version.
 
 ```bash
-make rector        # Dry-run — shows changes without applying
+make rector        # Dry-run - shows changes without applying
 make rector:fix    # Apply all modernizations
 ```
 
@@ -153,11 +153,11 @@ Run Rector before major PHP version upgrades and after adding new rule sets.
 
 ---
 
-## PHPInsights — Architecture Metrics
+## PHPInsights - Architecture Metrics
 
 PHPInsights measures four dimensions: **Code**, **Complexity**, **Architecture**, **Style**.
 
-The goal is to **maintain scores, not let them degrade**. Scores must not drop below the thresholds defined in `config/dev-tools/phpinsights.php`. Aiming for 100% is encouraged, but some rules can legitimately be excluded when they conflict with project constraints — document exclusions in the config file.
+The goal is to **maintain scores, not let them degrade**. Scores must not drop below the thresholds defined in `config/dev-tools/phpinsights.php`. Aiming for 100% is encouraged, but some rules can legitimately be excluded when they conflict with project constraints - document exclusions in the config file.
 
 ```bash
 make insights
@@ -231,11 +231,11 @@ public function process(array $items): Collection
 Do **not** duplicate information already expressed by type hints:
 
 ```php
-// ❌ Useless — PHPStan already knows this
+// ❌ Useless - PHPStan already knows this
 /** @param int $id */
 public function find(int $id): User { }
 
-// ✅ Useful — generic type not expressible natively
+// ✅ Useful - generic type not expressible natively
 /** @return array<string, mixed> */
 public function toArray(): array { }
 ```

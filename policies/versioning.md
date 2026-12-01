@@ -33,7 +33,7 @@ All Zairakai packages follow **[SemVer][semver]** strictly: `MAJOR.MINOR.PATCH`
 
 ## Git Tags
 
-Tags follow the format **`MAJOR.MINOR.PATCH`** — never prefixed with `v`:
+Tags follow the format **`MAJOR.MINOR.PATCH`** - never prefixed with `v`:
 
 ```bash
 git tag 3.2.1
@@ -78,7 +78,7 @@ The pipeline checks the tag against the version of the base image and fails when
 git checkout -b chore/#TICKET-release-3.2.1
 
 # Bump version in the relevant manifest
-# PHP: composer.json (no "version" field — Packagist reads the tag)
+# PHP: composer.json (no "version" field - Packagist reads the tag)
 # NPM: package.json
 npm version patch   # or minor / major
 ```
@@ -91,7 +91,7 @@ Before tagging, verify `README.md` reflects the new version:
 - Laravel version badge matches the `require.illuminate/*` or `require.laravel/framework` constraint
 - Any other version references in the README (stack table, description) are accurate
 
-This applies to **every package** in the release chain — if `laravel-dev-tools` is bumped, all downstream packages that bump in turn must also be checked.
+This applies to **every package** in the release chain - if `laravel-dev-tools` is bumped, all downstream packages that bump in turn must also be checked.
 
 ### 3. Quality Gate
 
@@ -115,7 +115,7 @@ git push origin 3.2.1
 | PHP (Composer) | Git tag pushed → GitLab CI auto-notifies Packagist | [packagist.org] |
 | NPM | Git tag pushed → GitLab CI runs `npm publish` | [npmjs.com] |
 
-No manual publish — the CI pipeline handles it on tag.
+No manual publish - the CI pipeline handles it on tag.
 
 ---
 
@@ -180,7 +180,7 @@ The projects that publish data (`French-postal-code`, the builder, and `French-P
 
 There is no `CHANGELOG.md` file. The changelog is **generated automatically** by the CI pipeline during the release process and published as the body of the GitLab Release attached to the tag.
 
-Each release body is built from the Conventional Commits between the previous tag and the new one — this is why commit message discipline matters.
+Each release body is built from the Conventional Commits between the previous tag and the new one - this is why commit message discipline matters.
 
 ---
 

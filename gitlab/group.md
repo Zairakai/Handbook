@@ -88,7 +88,7 @@ Both SSH and HTTP(S)
 - [x] Users can request access (if visibility is public or internal)
 - [ ] Users cannot be added to projects in this group
 
-**Seat control:** Open access — invitations do not need to be approved by a group owner.
+**Seat control:** Open access - invitations do not need to be approved by a group owner.
 
 - [ ] Remove dormant members after a period of inactivity
 
@@ -163,7 +163,7 @@ Both SSH and HTTP(S)
 
 ### Duplicate packages
 
-Semver immutability — a published version is never overwritten. To update, publish a new version.
+Semver immutability - a published version is never overwritten. To update, publish a new version.
 
 - [ ] Maven
 - [ ] Generic
@@ -172,7 +172,7 @@ Semver immutability — a published version is never overwritten. To update, pub
 
 ### Package forwarding
 
-Disabled — supply chain security. If a package is not in the GitLab registry, the build must fail explicitly. No silent fallback to public registries (dependency confusion risk).
+Disabled - supply chain security. If a package is not in the GitLab registry, the build must fail explicitly. No silent fallback to public registries (dependency confusion risk).
 
 #### npm
 

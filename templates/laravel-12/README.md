@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Templates][templates]** › Laravel 12
 
-Production-grade Laravel 12 boilerplate — full-stack SPA with Vue 3 + TypeScript, pre-configured with the full `zairakai/*` package chain, Docker stack, CI pipeline, and quality gates.
+Production-grade Laravel 12 boilerplate - full-stack SPA with Vue 3 + TypeScript, pre-configured with the full `zairakai/*` package chain, Docker stack, CI pipeline, and quality gates.
 
 **Location in monorepo:** `Templates/laravel-12/`
 
@@ -84,7 +84,7 @@ exit
 make shell
 php artisan key:generate
 php artisan migrate
-php artisan db:seed   # optional — seeds admin + local users
+php artisan db:seed   # optional - seeds admin + local users
 exit
 ```
 

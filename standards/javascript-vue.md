@@ -77,7 +77,7 @@ const toggle = () => { isOpen.value = !isOpen.value }
 
 ### Rules
 
-- Use **`<script setup>`** (Composition API) — not Options API for new components
+- Use **`<script setup>`** (Composition API) - not Options API for new components
 - **One component per file**, filename matches component name (`UserCard.vue`)
 - **Props**: always typed, required or with default
 - **Events**: prefix with `on` in parent (`@onSubmit`) and emit as `submit` in child
@@ -108,8 +108,8 @@ export const useUserStore = defineStore('user', () => {
 ```
 
 - Use the **setup store** syntax (composable-style)
-- Store files: `PascalCase.js` — `User.js`, `Global.js`
-- One store per domain — do not mix unrelated state
+- Store files: `PascalCase.js` - `User.js`, `Global.js`
+- One store per domain - do not mix unrelated state
 
 ---
 
@@ -142,18 +142,18 @@ function getUser(id: number): Promise<User> {
 }
 ```
 
-- No `any` — use `unknown` and narrow types
+- No `any` - use `unknown` and narrow types
 - Prefer `interface` over `type` for object shapes
 - Always declare return types on public functions
 
 ---
 
-## Vite — Best Practices
+## Vite - Best Practices
 
 - **Aliases**: configure `@`, `@components`, `@stores` in `vite.config.js` for clean imports
 - **Minification**: enabled in production (`esbuild`), disabled locally for easier debugging
 - **Sourcemaps**: generated locally only
-- **Images**: optimize with `vite-plugin-imagemin` — always generate WebP variants
+- **Images**: optimize with `vite-plugin-imagemin` - always generate WebP variants
 - **Chunk size**: warn if any chunk exceeds 1600 KB
 
 ---

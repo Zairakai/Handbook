@@ -1,4 +1,4 @@
-# Setup — js-dev-tools
+# Setup - js-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[js-dev-tools][pkg]** › Setup
 
@@ -23,7 +23,7 @@ bash node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --with-makefil
 # Force overwrite (backs up existing files first)
 bash node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --force
 
-# Silent mode (used by postinstall — errors only)
+# Silent mode (used by postinstall - errors only)
 bash node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --silent
 ```
 
@@ -31,7 +31,7 @@ bash node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --silent
 
 ## Publish targets
 
-`--publish` deploys configs to `config/dev-tools/` so they can be customized per project. Published files are hash-protected — they will not be overwritten on subsequent runs unless you use `--force`.
+`--publish` deploys configs to `config/dev-tools/` so they can be customized per project. Published files are hash-protected - they will not be overwritten on subsequent runs unless you use `--force`.
 
 | Key | Source | Destination |
 | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ The `postinstall` script in `package.json` runs automatically:
 "postinstall": "bash ./scripts/setup-project.sh --silent || true"
 ```
 
-The `|| true` ensures that `npm install` never fails due to a setup error (e.g. missing write permissions). The `--silent` flag suppresses output — errors still appear.
+The `|| true` ensures that `npm install` never fails due to a setup error (e.g. missing write permissions). The `--silent` flag suppresses output - errors still appear.
 
 ---
 

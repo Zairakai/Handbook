@@ -16,14 +16,14 @@ resources/js/
 ├── config/
 │   └── i18n.ts         ← locale config (only place to declare available locales)
 ├── router/
-│   └── index.ts        ← createRouter — routes array empty by default, fill per project
+│   └── index.ts        ← createRouter - routes array empty by default, fill per project
 └── stores/
     └── i18n.ts         ← Pinia store: loadLocale(), applyLocale(), t()
 ```
 
 ---
 
-## Entrypoint — `app.ts`
+## Entrypoint - `app.ts`
 
 Bootstraps the Vue application:
 
@@ -34,7 +34,7 @@ Bootstraps the Vue application:
 
 ---
 
-## Root component — `App.vue`
+## Root component - `App.vue`
 
 ```text
 <template>
@@ -51,7 +51,7 @@ Bootstraps the Vue application:
 </script>
 ```
 
-The locale is auto-detected from the `lang` attribute on `<html>` — Laravel sets this from `app.locale`. Fallback: `navigator.language`, then `defaultLocale` from `config/i18n.ts`.
+The locale is auto-detected from the `lang` attribute on `<html>` - Laravel sets this from `app.locale`. Fallback: `navigator.language`, then `defaultLocale` from `config/i18n.ts`.
 
 ---
 
@@ -59,7 +59,7 @@ The locale is auto-detected from the `lang` attribute on `<html>` — Laravel se
 
 The config is split into two files to keep concerns separate:
 
-### `vite.config.ts` — thin wrapper
+### `vite.config.ts` - thin wrapper
 
 ```typescript
 import { defineConfig } from 'vite'
@@ -68,7 +68,7 @@ import { createViteConfig } from './vite.modules'
 export default defineConfig(({ command, mode }) => createViteConfig({ command, mode }))
 ```
 
-### `vite.modules.ts` — full factory
+### `vite.modules.ts` - full factory
 
 Exports individual config factories and one top-level `createViteConfig()`:
 
@@ -84,7 +84,7 @@ Exports individual config factories and one top-level `createViteConfig()`:
 | `createCssConfig()` | SCSS modern-compiler, quiet deps |
 | `createViteConfig()` | Assembles all modules into a full `UserConfig` |
 
-Customizing individual aspects (e.g. adding a chunk, changing a port) only requires modifying the relevant factory — not the entire config.
+Customizing individual aspects (e.g. adding a chunk, changing a port) only requires modifying the relevant factory - not the entire config.
 
 ---
 

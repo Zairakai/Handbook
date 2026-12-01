@@ -1,10 +1,10 @@
-# Build — npm-package
+# Build - npm-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[npm-package][pkg]** › Build
 
 ---
 
-## tsup — dual ESM + CJS
+## tsup - dual ESM + CJS
 
 The package is built with `tsup` via `config/dev-tools/tsup.config.js` (published by `js-dev-tools`).
 
@@ -77,7 +77,7 @@ This means `npm install @zairakai/{{PACKAGE_SLUG}}` always installs the latest t
 ## TypeDoc
 
 ```bash
-make docs    # → docs/  (gitignored — not committed)
+make docs    # → docs/  (gitignored - not committed)
 ```
 
 TypeDoc config is published to `config/dev-tools/typedoc.json` by `js-dev-tools`. Entry point: `src/index.ts`. Uses JSDoc comments from source files.

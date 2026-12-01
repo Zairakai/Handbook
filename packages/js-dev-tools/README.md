@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Packages][packages]** › js-dev-tools
 
-Unified JS/TS development toolchain. Provides code style, static analysis, CSS linting, dead code detection, testing, Makefiles, git hooks, and GitLab CI templates — all configured and ready to use.
+Unified JS/TS development toolchain. Provides code style, static analysis, CSS linting, dead code detection, testing, Makefiles, git hooks, and GitLab CI templates - all configured and ready to use.
 
 **Repository:** `NPM-Packages/js-dev-tools/`
 **npm:** `@zairakai/js-dev-tools`

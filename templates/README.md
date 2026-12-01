@@ -10,10 +10,10 @@ Production-ready boilerplates for new Zairakai projects. Each template is pre-co
 
 | Template | Stack | Description |
 | :--- | :--- | :--- |
-| **[Laravel 12][laravel-12]** | Laravel 12 + Vue 3 + TypeScript | Full-stack boilerplate — API, Blade, frontend, auth, i18n, seeders, Vitest, BATS. |
+| **[Laravel 12][laravel-12]** | Laravel 12 + Vue 3 + TypeScript | Full-stack boilerplate - API, Blade, frontend, auth, i18n, seeders, Vitest, BATS. |
 | **Laravel 13** | Laravel 13 + Vue 3 + TypeScript | Same as Laravel 12 boilerplate, targeting `laravel/framework: ^13.0`. |
-| **[npm-package][npm-package]** | TypeScript — ESM + CJS | Boilerplate for `@zairakai/*` NPM packages. |
-| **[php-package][php-package]** | PHP 8.4 — Laravel 12\|13 | Boilerplate for `zairakai/*` Composer packages. |
+| **[npm-package][npm-package]** | TypeScript - ESM + CJS | Boilerplate for `@zairakai/*` NPM packages. |
+| **[php-package][php-package]** | PHP 8.4 - Laravel 12\|13 | Boilerplate for `zairakai/*` Composer packages. |
 
 ---
 
@@ -24,7 +24,7 @@ Templates live in `Templates/` in the monorepo. To start a new project from a te
 1. Copy the template directory to your project location.
 2. Follow the **Setup** section in the template's handbook page.
 3. Search and replace all placeholders (listed per template).
-4. Run `composer install && npm install` — dev-tools configure themselves automatically via `postinstall` hooks.
+4. Run `composer install && npm install` - dev-tools configure themselves automatically via `postinstall` hooks.
 
 ---
 

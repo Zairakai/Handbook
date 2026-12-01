@@ -16,9 +16,9 @@
 
 ### Conventions
 
-- `down()` is defined **before** `up()` in every migration file — makes rollbacks easier to spot.
-- Use `Model::getTableName()` and `Model::resolveColumn()` everywhere — no hardcoded strings.
-- Never modify an existing migration in production — always create a new one.
+- `down()` is defined **before** `up()` in every migration file - makes rollbacks easier to spot.
+- Use `Model::getTableName()` and `Model::resolveColumn()` everywhere - no hardcoded strings.
+- Never modify an existing migration in production - always create a new one.
 
 ```php
 // ✅ Correct
@@ -30,7 +30,7 @@ Schema::create(User::getTableName(), function (Blueprint $table): void {
           ->cascadeOnDelete();
 });
 
-// ❌ Wrong — hardcoded strings break with prefixed tables
+// ❌ Wrong - hardcoded strings break with prefixed tables
 Schema::create('users', function (Blueprint $table): void {
     $table->foreignId('user_id')->constrained('users');
 });
@@ -49,7 +49,7 @@ database/seeders/
 ├── DatabaseSeeder.php      ← entry point (never moved or renamed)
 ├── data/
 │   ├── Common/
-│   │   └── users.csv       ← admin account — runs in all envs except production
+│   │   └── users.csv       ← admin account - runs in all envs except production
 │   ├── Local/
 │   │   └── users.csv       ← alice, bob, claire
 │   ├── Staging/
@@ -65,8 +65,8 @@ database/seeders/
 
 **Execution order:**
 
-1. All seeders in `Calls/Common/` — always, in every environment.
-2. All seeders in `Calls/{APP_ENV}/` — only for the matching environment.
+1. All seeders in `Calls/Common/` - always, in every environment.
+2. All seeders in `Calls/{APP_ENV}/` - only for the matching environment.
 
 > Never put environment-specific data in `Common/`. It is for shared mandatory records only (e.g. the admin account that must exist in every environment except production).
 
@@ -82,13 +82,13 @@ database/seeders/
 
 1. Create `database/seeders/Calls/Staging/ProductSeeder.php` (or any env).
 2. Drop a CSV in `database/seeders/data/Staging/products.csv` if needed.
-3. `DatabaseSeeder` auto-discovers and runs it — no registration required.
+3. `DatabaseSeeder` auto-discovers and runs it - no registration required.
 
 ---
 
 ## csvToSql()
 
-Helper in `app/Support/Helpers-dev.php` (loaded via `autoload-dev` — **not available in production**).
+Helper in `app/Support/Helpers-dev.php` (loaded via `autoload-dev` - **not available in production**).
 
 ```php
 csvToSql(string $tableOrModel, string $csvPath, array $columnMap = []): string

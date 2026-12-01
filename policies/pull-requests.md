@@ -6,7 +6,7 @@ How to title and describe a pull request (GitHub) or merge request (GitLab), and
 
 ---
 
-## 📝 Request Title
+## Request Title
 
 The title follows the commit convention. For a single-commit request, it is the commit subject.
 
@@ -21,7 +21,7 @@ Draft: feat(export): #51 add CSV export
 
 ---
 
-## 📄 Description
+## Description
 
 Only the **Summary** is always required. The ticket link goes at the very bottom and is required when the request is linked to one or more tickets; without a ticket there is nothing to add. Every other section is optional: add one only when it brings something the summary does not (a short description is easier to read).
 
@@ -75,7 +75,7 @@ Closes #310
 
 ---
 
-## 🔀 Merging
+## Merging
 
 | Rule | Detail |
 | :--- | :--- |

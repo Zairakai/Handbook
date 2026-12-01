@@ -9,7 +9,7 @@ Standard for using GitLab Work Items across the Zairakai organization.
 ## Plan Constraint
 
 > The Zairakai group is on the **GitLab Free plan**.  
-> **Epic** (Work Item type) requires **Premium or higher** — it is not available on Free.  
+> **Epic** (Work Item type) requires **Premium or higher** - it is not available on Free.  
 > The hierarchy on Free is: **Issue → Task** only.  
 > Until plan upgrade, multi-issue grouping is handled via a dedicated tracking Issue (see [Tracking Issues](#tracking-issues) below).
 
@@ -27,7 +27,7 @@ Work Items are the unified model underlying all GitLab tracking entities. Types 
 
 Other types (Objective, Key Result, Ticket, Incident) are not used.
 
-When the group upgrades to Premium, Epics replace tracking Issues with no migration cost — Issues referenced in the tracking Issue description become the Epic children.
+When the group upgrades to Premium, Epics replace tracking Issues with no migration cost - Issues referenced in the tracking Issue description become the Epic children.
 
 ---
 
@@ -39,9 +39,9 @@ On the Free plan, use a **tracking Issue** as an Epic placeholder when multiple 
 
 - Title prefix: `Epic: <goal>`
 - Description must include a table listing all child Issues with their `#id` and status
-- Labels: same as a standard Issue — `Kind::Feature`, `Priority::`, `Status::`, relevant `Area::` labels
+- Labels: same as a standard Issue - `Kind::Feature`, `Priority::`, `Status::`, relevant `Area::` labels
 - Close the tracking Issue only when **all** child Issues are closed
-- Do not create Tasks directly on a tracking Issue — Tasks belong on child Issues only
+- Do not create Tasks directly on a tracking Issue - Tasks belong on child Issues only
 
 ### Example
 
@@ -67,7 +67,7 @@ On the Free plan, use a **tracking Issue** as an Epic placeholder when multiple 
 **Free plan (current)**
 
 ```
-Tracking Issue  (Epic placeholder — free text, no native hierarchy)
+Tracking Issue  (Epic placeholder - free text, no native hierarchy)
  └── Issue  (referenced via #id in tracking Issue description)
        └── Task
              └── Task  (nested, up to 2 levels max)
@@ -84,10 +84,10 @@ Epic
 
 ### Rules
 
-- A **tracking Issue** must reference at least two child Issues — do not create a solo-issue tracking Issue.
+- A **tracking Issue** must reference at least two child Issues - do not create a solo-issue tracking Issue.
 - An **Issue** can exist without a tracking Issue (standalone work is valid).
-- A **Task** must always have a parent Issue — never create a floating Task.
-- Task nesting beyond 2 levels is forbidden — decompose the Issue further instead.
+- A **Task** must always have a parent Issue - never create a floating Task.
+- Task nesting beyond 2 levels is forbidden - decompose the Issue further instead.
 
 ---
 
@@ -136,13 +136,13 @@ The existing label taxonomy applies to all Work Item types without modification.
 
 | Label scope | Epic | Issue | Task |
 | ----------- | ---- | ----- | ---- |
-| `Kind::` | Optional — set if the Epic is purely one kind | Required | Inherit from parent (do not repeat) |
-| `Priority::` | Required | Required | Optional — override only if different from parent |
+| `Kind::` | Optional - set if the Epic is purely one kind | Required | Inherit from parent (do not repeat) |
+| `Priority::` | Required | Required | Optional - override only if different from parent |
 | `Status::` | Required | Required | Required |
-| `Area::` | Optional — set if Epic is area-specific | Required | Inherit from parent (do not repeat) |
+| `Area::` | Optional - set if Epic is area-specific | Required | Inherit from parent (do not repeat) |
 | Standalone | As needed | As needed | Rarely needed |
 
-`Status::In Review` applies to Issues only — it signals an open MR.  
+`Status::In Review` applies to Issues only - it signals an open MR.  
 Epics and Tasks do not have MRs; skip `Status::In Review` for them.
 
 ---
@@ -152,13 +152,13 @@ Epics and Tasks do not have MRs; skip `Status::In Review` for them.
 Work Item types integrate with boards as follows:
 
 - **Issues and Epics** appear in standard Issue Boards filtered by `Status::` labels.
-- **Tasks** do not appear in Issue Boards — they are visible in the parent Issue's detail view and in the Work Items list view.
+- **Tasks** do not appear in Issue Boards - they are visible in the parent Issue's detail view and in the Work Items list view.
 
 No new board type is required. Existing boards continue to work.
 
 ### Board standard per project type
 
-**Applications** (daemon, nexus, aurora) — board name: **Sprint Board** — 6 columns:
+**Applications** (daemon, nexus, aurora) - board name: **Sprint Board** - 6 columns:
 
 | Column | Label |
 | ------ | ----- |
@@ -169,7 +169,7 @@ No new board type is required. Existing boards continue to work.
 | Blocked | `Status::Blocked` |
 | On Hold | `Status::On Hold` |
 
-**Packages** (PHP, NPM) — board name: **Workflow** — 4 columns:
+**Packages** (PHP, NPM) - board name: **Workflow** - 4 columns:
 
 | Column | Label |
 | ------ | ----- |
@@ -186,8 +186,8 @@ On the Free plan, **milestones** serve as sprints. No sprint labels are used.
 
 Workflow:
 
-1. Create a milestone `Sprint N — YYYY-MM-DD` on the project.
-2. Assign issues to the milestone — these are the sprint candidates.
+1. Create a milestone `Sprint N - YYYY-MM-DD` on the project.
+2. Assign issues to the milestone - these are the sprint candidates.
 3. Filter the Sprint Board by milestone for a sprint-scoped Kanban view.
 4. Close the milestone when all assigned issues are closed.
 
@@ -197,19 +197,19 @@ Workflow:
 ### Board scope limitation
 
 Filtering an Issue Board by milestone **permanently** requires **GitLab Premium**.  
-On the Free plan, the milestone filter on a board is session-scoped — it resets when navigating away.
+On the Free plan, the milestone filter on a board is session-scoped - it resets when navigating away.
 
-**Free plan workaround — `Sprint::Current` label**
+**Free plan workaround - `Sprint::Current` label**
 
 1. Create a `Sprint::Current` label on the project (standalone, no scope).
 2. At sprint start: assign `Sprint::Current` to all sprint issues.
-3. Create a saved view filtered on `labelName: ["Sprint::Current"]` — this persists across navigation.
+3. Create a saved view filtered on `labelName: ["Sprint::Current"]` - this persists across navigation.
 4. At sprint end: remove `Sprint::Current` from closed issues, assign it to the next sprint issues.
 
 The saved view gives a persistent sprint list with Task hierarchy visible.  
-The board still requires a manual milestone filter for the Kanban layout — two clicks per session.
+The board still requires a manual milestone filter for the Kanban layout - two clicks per session.
 
-> This workaround is **not pre-configured** on any project — create it on demand when the manual filter becomes inconvenient.
+> This workaround is **not pre-configured** on any project - create it on demand when the manual filter becomes inconvenient.
 
 ---
 
@@ -234,7 +234,7 @@ Additional views per project:
 | daemon | Discord | `Area::Discord` | Priority desc |
 | daemon | Overlay | `Area::Overlay` | Priority desc |
 
-Package projects do not have saved views — the Workflow board covers their needs.
+Package projects do not have saved views - the Workflow board covers their needs.
 
 ---
 
@@ -246,7 +246,7 @@ Use the goal as the title, not the solution:
 
 ```
 # Good
-OAuth2 integration — Twitch + Discord providers
+OAuth2 integration - Twitch + Discord providers
 
 # Bad
 Add OAuthController and refactor AuthService
@@ -281,7 +281,7 @@ Tests
 
 ## Branch and MR Creation
 
-- Branches are created from **Issues only** — never from Tasks or Epics.
+- Branches are created from **Issues only** - never from Tasks or Epics.
 - The branch name template `%{id}-%{title}` (configured in project settings) applies to Issues.
 - One Issue → one branch → one MR. Do not merge multiple Issues into one branch.
 - Closing an Issue via MR (`Closes #id`) also rolls up completion to the parent Epic.
@@ -291,7 +291,7 @@ Tests
 ## Activation per Project
 
 Work Items are enabled by default (see [Project Settings][project]).  
-No per-project action is required — the feature is already active on all projects.
+No per-project action is required - the feature is already active on all projects.
 
 To verify: **Settings → General → Visibility, project features, permissions → Work items → Everyone With Access**.
 

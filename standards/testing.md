@@ -13,23 +13,23 @@ The hard rule is: **coverage must not decrease**. A contribution that drops cove
 
 ---
 
-## PHPUnit — PHP Projects
+## PHPUnit - PHP Projects
 
 ### Structure
 
 ```bash
 tests/
-├── Unit/           # Pure logic — no framework, no DB, no HTTP
+├── Unit/           # Pure logic - no framework, no DB, no HTTP
 │   ├── Services/
 │   └── ValueObjects/
-└── Feature/        # Laravel integration — HTTP, DB, jobs, events
+└── Feature/        # Laravel integration - HTTP, DB, jobs, events
     └── Api/
 ```
 
 ### Naming
 
-- Test class: `{ClassUnderTest}Test` — `UserServiceTest`, `PivotChangeSetTest`
-- Test method: `#[Test]` attribute + `it_` prefix — `it_{what}_{condition}`
+- Test class: `{ClassUnderTest}Test` - `UserServiceTest`, `PivotChangeSetTest`
+- Test method: `#[Test]` attribute + `it_` prefix - `it_{what}_{condition}`
 
 ```php
 #[Test]
@@ -39,7 +39,7 @@ public function it_builds_all_query_as_union(): void
 public function it_syncs_with_empty_array_and_clears_all_relations(): void
 ```
 
-Do **not** use the `test_` prefix — use the `#[Test]` attribute instead (PHPUnit 10+).
+Do **not** use the `test_` prefix - use the `#[Test]` attribute instead (PHPUnit 10+).
 
 ### Anatomy of a Test
 
@@ -65,25 +65,25 @@ final class UserServiceTest extends TestCase
 }
 ```
 
-- **One assertion concept per test** — multiple `assert*` calls are fine if they validate the same concept
+- **One assertion concept per test** - multiple `assert*` calls are fine if they validate the same concept
 - Use `final class` for test classes
-- Avoid `setUp()` for complex logic — prefer factory methods
+- Avoid `setUp()` for complex logic - prefer factory methods
 
 ### Coverage Annotations
 
 For code that PCOV cannot reach (facades, abstract constructors, promoted properties):
 
 ```php
-// @codeCoverageIgnore      — single line
-// @codeCoverageIgnoreStart — block start
-// @codeCoverageIgnoreEnd   — block end
+// @codeCoverageIgnore      - single line
+// @codeCoverageIgnoreStart - block start
+// @codeCoverageIgnoreEnd   - block end
 ```
 
-Do **not** annotate real business logic — fix the test instead.
+Do **not** annotate real business logic - fix the test instead.
 
 ---
 
-## Vitest — JavaScript / TypeScript Projects
+## Vitest - JavaScript / TypeScript Projects
 
 ### Structure
 
@@ -126,7 +126,7 @@ describe('useUserStore', () => {
 
 ---
 
-## BATS — Shell Scripts
+## BATS - Shell Scripts
 
 BATS (Bash Automated Testing System) tests all shell scripts in `scripts/`.
 
@@ -173,12 +173,12 @@ setup() {
 
 ```bash
 # PHP
-make test           # PHPUnit — unit + feature tests
+make test           # PHPUnit - unit + feature tests
 make test-all       # PHPUnit + BATS
 
 # JS
-make test           # Vitest — unit + integration
-make bats           # BATS — shell script tests
+make test           # Vitest - unit + integration
+make bats           # BATS - shell script tests
 make test-all       # Vitest + BATS
 
 # Coverage (CI)

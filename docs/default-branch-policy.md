@@ -12,7 +12,7 @@
 
 ## Rationale
 
-Packages and templates are always in a releasable state — `main` is the stable branch, the latest published version.
+Packages and templates are always in a releasable state - `main` is the stable branch, the latest published version.
 CI publishes to Packagist/NPM automatically on tag, which is always cut from `main`.
 
 Applications use `develop` as the integration branch where features and fixes land first.

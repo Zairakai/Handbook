@@ -1,4 +1,4 @@
-# Quality & CI — php-package
+# Quality & CI - php-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[php-package][pkg]** › Quality & CI
 
@@ -154,7 +154,7 @@ variables:
 | `lint` | `make quality-fast` (Pint + PHPStan + Markdownlint) |
 | `test` | `make test` + coverage upload |
 | `quality` | `make insights` + `make rector` |
-| `publish` | Packagist webhook — triggered on git tag only |
+| `publish` | Packagist webhook - triggered on git tag only |
 
 ### Updating the pipeline ref
 

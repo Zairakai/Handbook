@@ -23,12 +23,12 @@ Boilerplate for new `zairakai/*` Composer packages. PHP 8.4, Laravel 12|13, Orch
 
 | Placeholder | Description | Example |
 | :--- | :--- | :--- |
-| `{{PACKAGE_SLUG}}` | Identifier — lowercase, kebab-case | `my-feature` |
-| `{{PACKAGE_NAME}}` | PHP namespace segment — CamelCase | `MyFeature` |
+| `{{PACKAGE_SLUG}}` | Identifier - lowercase, kebab-case | `my-feature` |
+| `{{PACKAGE_NAME}}` | PHP namespace segment - CamelCase | `MyFeature` |
 | `{{PACKAGE_DESCRIPTION}}` | One-line description | `Provides X for Laravel apps` |
 | `{{SERVICE_DESK_TOKEN}}` | GitLab Service Desk email token | `contact-project+...@incoming.gitlab.com` |
 
-`{{PACKAGE_SLUG}}` and `{{PACKAGE_NAME}}` appear in multiple files — replace with a global search across the whole directory.
+`{{PACKAGE_SLUG}}` and `{{PACKAGE_NAME}}` appear in multiple files - replace with a global search across the whole directory.
 
 ---
 
@@ -44,7 +44,7 @@ cd path/to/new-package/
 # 3. Create the package config file referenced by ServiceProvider
 touch config/{{PACKAGE_SLUG}}.php
 
-# 4. Install — post-install-cmd triggers setup-package.sh automatically
+# 4. Install - post-install-cmd triggers setup-package.sh automatically
 composer install
 
 # 5. Validate

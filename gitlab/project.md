@@ -114,8 +114,8 @@ Default settings applied to all projects. Settings marked **override** must be a
 > | `php-packages` | `main` | Published version on Packagist |
 > | `npm-packages` | `main` | Published version on npm |
 > | `dockers` | `main` | Published version on Docker Hub |
-> | `applications` | `develop` | No public release — dense MR workflow |
-> | `templates` | `main` | — |
+> | `applications` | `develop` | No public release - dense MR workflow |
+> | `templates` | `main` | - |
 >
 > For `php-packages`, `npm-packages`, and `dockers`, `main` reflects the published, stable version visible to external users. Setting `develop` as default would expose unreleased code as the project landing page.
 > For `applications`, `develop` is the active integration branch and the natural target for feature MRs.
@@ -275,7 +275,7 @@ MR %{local_reference}
 #### Display manually-defined pipeline variables
 
 - [ ] Display pipeline variables
-  Security risk — never enable if variables contain secrets.
+  Security risk - never enable if variables contain secrets.
 
 ### Job token permissions
 
@@ -285,7 +285,7 @@ MR %{local_reference}
 
 ## Package Registry
 
-> **Override:** enable on npm/Composer package repos only. Used as a CI cache registry — not for production packages (published to npm and Packagist).
+> **Override:** enable on npm/Composer package repos only. Used as a CI cache registry - not for production packages (published to npm and Packagist).
 
 ### Duplicate assets
 
@@ -295,7 +295,7 @@ MR %{local_reference}
 
 ## Container Registry
 
-> **Override:** enable on Docker image repos only. Used as a CI cache registry — not for production images (published to Docker Hub).
+> **Override:** enable on Docker image repos only. Used as a CI cache registry - not for production images (published to Docker Hub).
 
 ### Cleanup policy
 

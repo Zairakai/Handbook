@@ -52,7 +52,7 @@ Mutually exclusive. Todo and Done are handled by issue open/close state.
 
 ### Area::
 
-Technical domain. Not mutually exclusive — multiple areas can apply.
+Technical domain. Not mutually exclusive - multiple areas can apply.
 
 | Label | Description | Color |
 | ----- | ----------- | ----- |
@@ -137,13 +137,13 @@ Cross-cutting flags. Can be combined freely with any other label.
 
 ## Subgroup `dockers`
 
-Inherits from the main group — no specific labels.
+Inherits from the main group - no specific labels.
 
 ---
 
 ## Subgroup `templates`
 
-Inherits from the main group — no specific labels.
+Inherits from the main group - no specific labels.
 
 ---
 

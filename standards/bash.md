@@ -23,10 +23,10 @@ Every script must start with:
 set -euo pipefail
 ```
 
-- `#!/usr/bin/env bash` — portable shebang (not `/bin/bash`)
-- `set -e` — exit on error
-- `set -u` — exit on undefined variable
-- `set -o pipefail` — catch errors in pipes
+- `#!/usr/bin/env bash` - portable shebang (not `/bin/bash`)
+- `set -e` - exit on error
+- `set -u` - exit on undefined variable
+- `set -o pipefail` - catch errors in pipes
 
 ### Configuration Import
 
@@ -47,7 +47,7 @@ source "${SCRIPT_DIR}/config.sh"
 ### Functions
 
 - **lowercase_with_underscores**: `install_hooks`, `publish_file`, `log_success`
-- Keep functions focused — one responsibility per function
+- Keep functions focused - one responsibility per function
 - Declare local variables with `local`
 
 ### Comments and Indentation
@@ -69,9 +69,9 @@ make shellcheck
 
 ## Naming and File Organization
 
-- **File names**: lowercase, hyphenated — `install-hooks.sh`, `setup-package.sh`
+- **File names**: lowercase, hyphenated - `install-hooks.sh`, `setup-package.sh`
 - **Organization**: place scripts in a `scripts/` directory at the project root
-- **Specific tasks**: use subdirectories if needed — `scripts/gitlab-ci/`, `scripts/hooks/`
+- **Specific tasks**: use subdirectories if needed - `scripts/gitlab-ci/`, `scripts/hooks/`
 
 ---
 
@@ -188,7 +188,7 @@ log_warning() { echo -e "  ⚠ $*" >&2; }
 log_error()   { echo -e "  ✗ $*" >&2; }
 ```
 
-Use these consistently instead of raw `echo` calls — it makes silent mode (`--silent` flag) and CI mode easier to implement.
+Use these consistently instead of raw `echo` calls - it makes silent mode (`--silent` flag) and CI mode easier to implement.
 
 ---
 

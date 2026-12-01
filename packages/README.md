@@ -30,11 +30,11 @@ The zairakai packages add the Makefiles, the GitLab CI templates, the Git hooks 
 
 Both packages follow the same architecture:
 
-- **Zero configuration out of the box** — sane defaults bundled, override only what you need.
-- **Config cascade** — project root → `config/dev-tools/` → `config/` → bundled vendor default.
-- **Hash-protected updates** — setup scripts detect user-modified files and never overwrite them.
-- **Modular Makefiles** — each tool has its own `.mk` file, composed at the project level.
-- **100% ShellCheck compliance** — all shell scripts must pass ShellCheck without warnings.
+- **Zero configuration out of the box** - sane defaults bundled, override only what you need.
+- **Config cascade** - project root → `config/dev-tools/` → `config/` → bundled vendor default.
+- **Hash-protected updates** - setup scripts detect user-modified files and never overwrite them.
+- **Modular Makefiles** - each tool has its own `.mk` file, composed at the project level.
+- **100% ShellCheck compliance** - all shell scripts must pass ShellCheck without warnings.
 
 ---
 

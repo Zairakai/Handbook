@@ -1,4 +1,4 @@
-# Patterns — php-package
+# Patterns - php-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[php-package][pkg]** › Patterns
 
@@ -6,7 +6,7 @@
 
 ## ServiceProvider
 
-`src/{{PACKAGE_NAME}}ServiceProvider.php` — package entry point, auto-discovered via `extra.laravel.providers` in `composer.json`.
+`src/{{PACKAGE_NAME}}ServiceProvider.php` - package entry point, auto-discovered via `extra.laravel.providers` in `composer.json`.
 
 ```php
 class {{PACKAGE_NAME}}ServiceProvider extends ServiceProvider
@@ -33,7 +33,7 @@ class {{PACKAGE_NAME}}ServiceProvider extends ServiceProvider
 
 ### boot()
 
-`publishes()` makes the config available to `php artisan vendor:publish --tag=zairakai-config`. Only active when running in console — never during web requests.
+`publishes()` makes the config available to `php artisan vendor:publish --tag=zairakai-config`. Only active when running in console - never during web requests.
 
 ### Extending the ServiceProvider
 
@@ -62,7 +62,7 @@ public function boot(): void
 
 ---
 
-## TestCase — Orchestra Testbench
+## TestCase - Orchestra Testbench
 
 `tests/TestCase.php` bootstraps a minimal Laravel application for package tests without requiring a full app install.
 
@@ -114,13 +114,13 @@ protected function getPackageProviders($app): array
 
 | Suite | Directory | Description |
 | :--- | :--- | :--- |
-| `Unit` | `tests/Unit/` | Pure class logic — no Laravel app bootstrap, fast |
-| `Feature` | `tests/Feature/` | Full Testbench bootstrap — routes, DB, service providers |
+| `Unit` | `tests/Unit/` | Pure class logic - no Laravel app bootstrap, fast |
+| `Feature` | `tests/Feature/` | Full Testbench bootstrap - routes, DB, service providers |
 
 For Unit tests that do not need Laravel at all:
 
 ```php
-// tests/Unit/MyClassTest.php — no TestCase needed
+// tests/Unit/MyClassTest.php - no TestCase needed
 use PHPUnit\Framework\TestCase as BaseTestCase;
 
 class MyClassTest extends BaseTestCase { ... }

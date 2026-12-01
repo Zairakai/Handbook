@@ -6,7 +6,7 @@
 
 ## Overview
 
-A `Makefile` is the **single entry point** for all development tasks in Zairakai projects — formatting, testing, quality checks, CI, and more. Every project exposes a unified set of targets via the `dev-tools` package.
+A `Makefile` is the **single entry point** for all development tasks in Zairakai projects - formatting, testing, quality checks, CI, and more. Every project exposes a unified set of targets via the `dev-tools` package.
 
 **Official reference**: [GNU Make Manual][gnu-make-manual]
 
@@ -21,7 +21,7 @@ target: dependencies
 
 - **target**: the name of the rule (`build`, `test`, `quality`…)
 - **dependencies**: targets or files that must be up-to-date first
-- **command**: shell command — **must be indented with a tab, not spaces**
+- **command**: shell command - **must be indented with a tab, not spaces**
 
 ---
 
@@ -37,7 +37,7 @@ include $(DEV_TOOLS)/tools/make/core.mk
 
 - Use `:=` (immediate assignment) over `=` (deferred) for most variables
 - UPPERCASE for all Make variables
-- Store paths and flags in variables — never hardcode
+- Store paths and flags in variables - never hardcode
 
 ---
 
@@ -59,7 +59,7 @@ clean:
 
 ## Help System
 
-The `help` target is **provided by `dev-tools`** — do not rewrite it. Your responsibility is to annotate your own targets correctly so they appear in its output.
+The `help` target is **provided by `dev-tools`** - do not rewrite it. Your responsibility is to annotate your own targets correctly so they appear in its output.
 
 ### Annotating targets
 
@@ -75,10 +75,10 @@ test: ## Run unit tests
 
 ### Section headers
 
-Use the `## —— Title ——` pattern (double `##`, em dashes, optional emoji) to create a named section in the help output. The em dashes are the one exception to the rule of the hyphen only: a run of hyphens is less readable, and the help system matches this pattern. This acts as a visual separator — `make help` will display it as a group heading:
+Use the `## —— Title ——` pattern (double `##`, em dashes) to create a named section in the help output. The em dashes are the one exception to the rule of the hyphen only: a run of hyphens is less readable, and the help system matches this pattern. This acts as a visual separator - `make help` will display it as a group heading:
 
 ```makefile
-## —— 🧪 Testing ——
+## —— Testing ——
 
 test: ## Run unit tests
 	@bash scripts/test.sh
@@ -86,13 +86,13 @@ test: ## Run unit tests
 test-all: ## Run unit + integration tests (BATS)
 	@bash scripts/test-all.sh
 
-## —— ✅ Quality ——
+## —— Quality ——
 
 quality: ## Run the full quality gate
 	@bash scripts/quality.sh
 ```
 
-Targets without a `## comment` are **not shown** in `make help` — use this intentionally for internal targets that should not be exposed to contributors.
+Targets without a `## comment` are **not shown** in `make help` - use this intentionally for internal targets that should not be exposed to contributors.
 
 ---
 
@@ -109,7 +109,7 @@ main.o: main.c
 
 ---
 
-## Unified Make System — Zairakai Targets
+## Unified Make System - Zairakai Targets
 
 All projects expose these standard targets via `dev-tools`:
 
@@ -146,11 +146,11 @@ JS-specific:
 ## Best Practices
 
 - **Use `.PHONY`** for all non-file targets.
-- **No hardcoded paths** — use variables.
-- **Annotate every public target** with `## description` — unnanoted targets are hidden from `make help`.
+- **No hardcoded paths** - use variables.
+- **Annotate every public target** with `## description` - unnanoted targets are hidden from `make help`.
 - **Group related targets** with a `## —— Title ——` section header.
-- **Never use spaces for indentation** — Make requires tabs.
-- **Delegate to scripts** for complex logic — keep Make targets thin.
+- **Never use spaces for indentation** - Make requires tabs.
+- **Delegate to scripts** for complex logic - keep Make targets thin.
 
 ---
 

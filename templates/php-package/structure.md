@@ -1,4 +1,4 @@
-# Structure — php-package
+# Structure - php-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[php-package][pkg]** › Structure
 
@@ -99,7 +99,7 @@ PSR-4 strict. `src/` for production code, `tests/` for test code only.
 *.ttf binary
 ```
 
-`eol=lf` is enforced on all text files — Windows contributors included. Binary files are excluded from diff/merge.
+`eol=lf` is enforced on all text files - Windows contributors included. Binary files are excluded from diff/merge.
 
 ---
 

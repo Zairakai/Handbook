@@ -23,8 +23,8 @@ Boilerplate for new `@zairakai/*` NPM packages. TypeScript, ESM + CJS dual build
 
 | Placeholder | Description | Example |
 | :--- | :--- | :--- |
-| `{{PACKAGE_SLUG}}` | Identifier — lowercase, kebab-case | `my-feature` |
-| `{{PACKAGE_NAME}}` | Display name — used in Makefile | `My Feature` |
+| `{{PACKAGE_SLUG}}` | Identifier - lowercase, kebab-case | `my-feature` |
+| `{{PACKAGE_NAME}}` | Display name - used in Makefile | `My Feature` |
 | `{{PACKAGE_DESCRIPTION}}` | One-line description | `Utility for doing X` |
 | `{{SERVICE_DESK_TOKEN}}` | GitLab Service Desk email token | `contact-project+...@incoming.gitlab.com` |
 
@@ -39,7 +39,7 @@ cd path/to/new-package/
 
 # 2. Replace all placeholders in all files (slug, name, description, service-desk token)
 
-# 3. Install — postinstall publishes configs from js-dev-tools automatically
+# 3. Install - postinstall publishes configs from js-dev-tools automatically
 npm install
 
 # 4. Validate

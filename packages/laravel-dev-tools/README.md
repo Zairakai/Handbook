@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Packages][packages]** › laravel-dev-tools
 
-Unified PHP/Laravel development toolchain. Provides quality gates, static analysis, code style, testing, Makefiles, git hooks, and GitLab CI templates — all configured and ready to use.
+Unified PHP/Laravel development toolchain. Provides quality gates, static analysis, code style, testing, Makefiles, git hooks, and GitLab CI templates - all configured and ready to use.
 
 **Repository:** `PHP-Packages/laravel-dev-tools/`
 **Packagist:** `zairakai/laravel-dev-tools`

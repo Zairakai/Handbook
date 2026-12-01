@@ -1,11 +1,11 @@
-# Make Targets — laravel-dev-tools
+# Make Targets - laravel-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[laravel-dev-tools][pkg]** › Make Targets
 
 All targets delegate to shell scripts in `scripts/`. Two entry points exist:
 
-- **`core.mk`** — PHP-only projects
-- **`fullstack.mk`** — PHP + JS projects (auto-detects `@zairakai/js-dev-tools`)
+- **`core.mk`** - PHP-only projects
+- **`fullstack.mk`** - PHP + JS projects (auto-detects `@zairakai/js-dev-tools`)
 
 ---
 
@@ -42,7 +42,7 @@ All targets delegate to shell scripts in `scripts/`. Two entry points exist:
 
 | Target | Description |
 | :--- | :--- |
-| `make rector` | Rector dry-run — show what would change |
+| `make rector` | Rector dry-run - show what would change |
 | `make rector-fix` | Apply Rector transformations |
 
 ---
@@ -79,7 +79,7 @@ All targets delegate to shell scripts in `scripts/`. Two entry points exist:
 
 | Target | Description |
 | :--- | :--- |
-| `make shellcheck` | ShellCheck — 100% compliance required |
+| `make shellcheck` | ShellCheck - 100% compliance required |
 | `make install-shellcheck` | Install ShellCheck |
 
 ---
