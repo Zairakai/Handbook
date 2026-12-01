@@ -79,7 +79,7 @@ Closes #310
 
 | Rule | Detail |
 | :--- | :--- |
-| **Merge commits only** | Never squash: the history of each branch stays readable. |
+| **Merge commits only** | A merge request never squashes: the history of each branch stays readable. A developer squashes their own commits on their machine before opening the request, and only when it helps. |
 | **Feature and fix branches** | Merged into `develop`, one at a time, each with a green pipeline. |
 | **Release** | One request `develop` → `main` once the whole batch is done. |
 | **`main` into `develop`** | Never. A release brings `develop` into `main`, and `main` stays one merge commit ahead: that gap is normal. |
@@ -105,7 +105,7 @@ The flow goes one way. `main` is never merged back into `develop`: after a relea
 
 ---
 
-## ✅ Checks
+## Checks
 
 Wait for the pipeline to be green before merging.
 
@@ -119,9 +119,27 @@ Tags and releases are reserved to maintainers: see [Versioning][versioning].
 
 ---
 
+## Review
+
+A reviewer reads the request, not only the diff. Check, in this order:
+
+1. **The ticket**: the request does what the ticket asks, nothing more (a change that was not asked goes to its own ticket).
+2. **The pipeline** is green, and a skipped or waived check has its reason in the description.
+3. **The tests** cover the change: a fix has the test that failed before it, a feature has its cases and its edge cases.
+4. **The documentation** follows: the comments of the code, the guides, the README when the usage changes (see [Documentation][documentation]).
+5. **The breaking changes** are announced: a `BREAKING CHANGE` footer and a MAJOR version (see [Versioning][versioning]).
+6. **The secrets**: no value in the code, the tests or the logs (see [Secrets and Tokens][secrets]).
+7. **The commits**: signed, one subject each, the ticket number in them (see [Git Rules][git-rules]).
+
+A comment says what is wrong and why. Settle a disagreement in the request; if it is about the rules, open an issue on this handbook. The author resolves a discussion by changing the code or by answering, and the reviewer closes it.
+
+---
+
 **[Back to Policies][policies]**
 
 [handbook]: ../README.md
 [policies]: ./README.md
 [git-rules]: ./git-rules.md
 [versioning]: ./versioning.md
+[documentation]: ../standards/documentation.md
+[secrets]: ./secrets.md
