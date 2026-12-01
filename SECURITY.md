@@ -6,7 +6,7 @@ Zairakai is committed to the security of its users and the integrity of its proj
 
 ---
 
-## 🔒 Reporting Vulnerabilities
+## Reporting Vulnerabilities
 
 If you discover a security vulnerability, please **do not disclose it publicly**. Use one of the following channels:
 
@@ -23,7 +23,7 @@ If you discover a security vulnerability, please **do not disclose it publicly**
 
 ---
 
-## 🛡️ Standard Protections
+## Standard Protections
 
 Every project in the Zairakai ecosystem integrates:
 
@@ -34,7 +34,7 @@ Every project in the Zairakai ecosystem integrates:
 
 ---
 
-## ⏱️ Response Timeline
+## Response Timeline
 
 | Severity | Acknowledgment | Fix Target |
 | :--- | :--- | :--- |
