@@ -28,15 +28,15 @@ tests/
 
 ### Naming
 
-- Test class: `{ClassUnderTest}Test` - `UserServiceTest`, `PivotChangeSetTest`
+- Test class: `{ClassUnderTest}Test` - `UserServiceTest`, `InvoiceTotalsTest`
 - Test method: `#[Test]` attribute + `it_` prefix - `it_{what}_{condition}`
 
 ```php
 #[Test]
-public function it_builds_all_query_as_union(): void
+public function it_returns_the_users_ordered_by_name(): void
 
 #[Test]
-public function it_syncs_with_empty_array_and_clears_all_relations(): void
+public function it_clears_the_cache_when_the_list_is_empty(): void
 ```
 
 Do **not** use the `test_` prefix - use the `#[Test]` attribute instead (PHPUnit 10+).
@@ -182,7 +182,7 @@ make bats           # BATS - shell script tests
 make test-all       # Vitest + BATS
 
 # Coverage (CI)
-make test:coverage  # Generate coverage report (clover XML + HTML)
+make test-coverage  # Generate coverage report (clover XML + HTML)
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Coding Standards][standards]** › PHP
 
-Standards PHP purs applicables à **tout projet PHP** dans l'écosystème Zairakai - packages Composer, librairies, applications.
+Pure PHP standards for **every PHP project** of the Zairakai ecosystem: Composer packages, libraries and applications.
 
 ---
 
@@ -10,13 +10,13 @@ Standards PHP purs applicables à **tout projet PHP** dans l'écosystème Zairak
 
 | Tool | Purpose | Config file |
 | :--- | :--- | :--- |
-| **[Pint]** | Code formatter (PSR-12 + Laravel preset) | `config/dev-tools/pint.json`: the complete file, edited by the project. `pint.json` at the root is a copy. |
-| **[PHPStan]** | Static analysis - level max | `config/dev-tools/phpstan.neon` + `config/dev-tools/baseline.neon`. `phpstan.neon` at the root is thin. |
+| **[Pint]** | Code formatter (PSR-12 + Laravel preset) | `config/dev-tools/pint.json`: the complete file, edited by the project. |
+| **[PHPStan]** | Static analysis - level max | `config/dev-tools/phpstan.neon` + `config/dev-tools/baseline.neon`. |
 | **[Rector]** | Automated code modernization | `config/dev-tools/rector.php` |
 | **[PHPInsights]** | Architecture & quality metrics | `config/dev-tools/phpinsights.php` |
-| **[PHPUnit]** | Unit and feature testing | `config/dev-tools/phpunit.xml`. `phpunit.xml` at the root is a copy. |
+| **[PHPUnit]** | Unit and feature testing | `config/dev-tools/phpunit.xml`. |
 
-The configuration of each tool is in `config/dev-tools/`. The root holds only what an editor reads: thin files and copies (see [Editor integration](./editor-integration.md#the-rules-of-the-root-files)). `make config-check` verifies that they agree.
+The configuration of each tool is in `config/dev-tools/`, and only there: the root holds only what an editor reads (see [Editor integration](./editor-integration.md#the-rules-of-the-root-files)). `make config-check` verifies it.
 
 ---
 
@@ -25,8 +25,8 @@ The configuration of each tool is in `config/dev-tools/`. The root holds only wh
 Pint enforces the **Laravel coding standard** (PSR-12 extended) on all PHP files.
 
 ```bash
-make cs        # Check - lists violations without fixing
-make cs:fix    # Fix - applies all corrections automatically
+make pint        # Check - lists violations without fixing
+make pint-fix    # Fix - applies all corrections automatically
 ```
 
 ### Key Rules
@@ -115,7 +115,7 @@ PHPStan (`phpstan-strict-rules`) and PHPInsights both report these. Each one hid
 PHPStan runs at **level max** across all projects. No exceptions.
 
 ```bash
-make analyse
+make phpstan
 ```
 
 ### Configuration
@@ -132,8 +132,6 @@ parameters:
     - ../../tests
 ```
 
-The `phpstan.neon` at the root is thin, for the editor: it includes `config/dev-tools/phpstan.neon`.
-
 ### Baseline Policy
 
 `config/dev-tools/baseline.neon` acknowledges pre-existing errors during migrations only. **New errors are never added to the baseline** - they must be fixed.
@@ -146,7 +144,7 @@ Rector automates refactoring to the target PHP version.
 
 ```bash
 make rector        # Dry-run - shows changes without applying
-make rector:fix    # Apply all modernizations
+make rector-fix    # Apply all modernizations
 ```
 
 Run Rector before major PHP version upgrades and after adding new rule sets.
@@ -169,12 +167,12 @@ make insights
 
 | Element | Convention | Example |
 | :--- | :--- | :--- |
-| Classes / Interfaces / Traits | `PascalCase` | `UserService`, `HasActivities` |
+| Classes / Interfaces / Traits | `PascalCase` | `UserService`, `HasTags` |
 | Methods | `camelCase` | `getUserById()` |
 | Properties | `camelCase` | `$firstName` |
 | Constants | `UPPER_SNAKE_CASE` | `MAX_RETRIES` |
 | Files | Match class name | `UserService.php` |
-| Namespaces | `PascalCase` segments | `Zairakai\LaravelActivity` |
+| Namespaces | `PascalCase` segments | `Zairakai\YourPackage` |
 
 ---
 
@@ -253,16 +251,17 @@ public function toArray(): array { }
 ## Make Commands Reference
 
 ```bash
-make quality      # Full gate: cs + analyse + rector + insights + markdownlint
-make cs           # Check code style (Pint)
-make cs:fix       # Fix code style (Pint)
-make analyse      # Static analysis (PHPStan level max)
-make rector       # Check modernizations (Rector)
-make rector:fix   # Apply modernizations (Rector)
-make insights     # Architecture metrics (PHPInsights)
+make quality        # Full gate: Rector + Pint + PHPStan + PHP Insights + markdownlint + ShellCheck
+make pint           # Check code style (Pint)
+make pint-fix       # Fix code style (Pint)
+make phpstan        # Static analysis (PHPStan level max)
+make rector         # Check modernizations (Rector)
+make rector-fix     # Apply modernizations (Rector)
+make insights       # Code quality analysis (PHPInsights)
 ```
 
 ---
+
 **[Back to Coding Standards][standards]**
 
 [Pint]: https://github.com/laravel/pint
@@ -270,6 +269,6 @@ make insights     # Architecture metrics (PHPInsights)
 [Rector]: https://getrector.com/
 [handbook]: ../README.md
 [standards]: ./README.md
-[PHPInsights]: https://phpinsights.com/
+[PHPInsights]: https://github.com/nunomaduro/phpinsights
 [PHPUnit]: https://phpunit.de/
 [per-cs]: https://www.php-fig.org/per/coding-style/

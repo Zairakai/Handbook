@@ -15,7 +15,7 @@ The `.gitignore` of a repository lists what Git must never track. Keep it short,
 | Group | Examples | Why |
 | :--- | :--- | :--- |
 | Dependencies | `/node_modules`, `/vendor` | Restored by `npm ci` or `composer install` from the lock file. |
-| Build and generated output | `/dist`, `/build`, `/coverage`, `/docs` (TypeDoc) | Rebuilt by a command. |
+| Build and generated output | `/dist`, `/build`, `/coverage`, `/docs/dist`, `/docs/.astro` (the documentation site) | Rebuilt by a command. |
 | Caches and logs | `.phpunit.cache`, `*.log`, `npm-debug.log*` | Local and disposable. |
 | Environment and secrets | `.env`, `*.local` | Never committed. A `.env.example` is committed instead. |
 | Editors, IDEs, AI assistants | the [standard block](#standard-block) | Personal files of one contributor. |
@@ -126,7 +126,7 @@ The repository block stays the reference: it protects every contributor, includi
 
 [handbook]: ../README.md
 [standards]: ./README.md
-[php-package-structure]: ../templates/php-package/structure.md
-[npm-package-structure]: ../templates/npm-package/structure.md
+[php-package-structure]: https://gitlab.com/zairakai/templates/php-package
+[npm-package-structure]: https://gitlab.com/zairakai/templates/npm-package
 [git-gitignore]: https://git-scm.com/docs/gitignore
 [github-gitignore]: https://github.com/github/gitignore

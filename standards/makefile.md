@@ -118,6 +118,8 @@ All projects expose these standard targets via `dev-tools`:
 | `make quality` | Full quality gate (all checks). |
 | `make test` | Run unit tests. |
 | `make test-all` | Unit tests + integration tests (BATS). |
+| `make quality-fix` | Fix everything that can be fixed automatically. |
+| `make ci` | The whole gate: quality, tests and BATS. |
 | `make markdownlint` | Lint all Markdown files. |
 | `make shellcheck` | Validate all shell scripts. |
 | `make help` | List all available targets. |
@@ -126,10 +128,11 @@ PHP-specific:
 
 | Target | Description |
 | :--- | :--- |
-| `make cs` | Check PHP code style (Pint). |
-| `make cs:fix` | Fix PHP code style (Pint). |
-| `make analyse` | Static analysis (PHPStan). |
-| `make rector` | Apply modernizations (Rector). |
+| `make pint` | Check PHP code style (Pint). |
+| `make pint-fix` | Fix PHP code style (Pint). |
+| `make phpstan` | Static analysis (PHPStan). |
+| `make rector` | Check modernization opportunities (Rector). |
+| `make rector-fix` | Apply modernizations (Rector). |
 | `make insights` | Architecture analysis (PHPInsights). |
 
 JS-specific:
@@ -147,7 +150,7 @@ JS-specific:
 
 - **Use `.PHONY`** for all non-file targets.
 - **No hardcoded paths** - use variables.
-- **Annotate every public target** with `## description` - unnanoted targets are hidden from `make help`.
+- **Annotate every public target** with `## description` - unannotated targets are hidden from `make help`.
 - **Group related targets** with a `## —— Title ——` section header.
 - **Never use spaces for indentation** - Make requires tabs.
 - **Delegate to scripts** for complex logic - keep Make targets thin.
