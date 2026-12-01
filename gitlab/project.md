@@ -55,6 +55,7 @@ Default settings applied to all projects. Settings marked **override** must be a
   - [ ] disabled
 - **Pages**
   - [ ] disabled
+    > **Override:** enable on the Composer and npm package repos, for the documentation site.
 - **Monitor**
   - [ ] disabled
 - **Environments**
@@ -107,18 +108,7 @@ Default settings applied to all projects. Settings marked **override** must be a
 
 - [x] Auto-close referenced issues on default branch
 
-> **Override per subgroup:**
->
-> | Subgroup | Default branch | Reason |
-> | :------- | :------------- | :----- |
-> | `php-packages` | `main` | Published version on Packagist |
-> | `npm-packages` | `main` | Published version on npm |
-> | `dockers` | `main` | Published version on Docker Hub |
-> | `applications` | `develop` | No public release - dense MR workflow |
-> | `templates` | `main` | - |
->
-> For `php-packages`, `npm-packages`, and `dockers`, `main` reflects the published, stable version visible to external users. Setting `develop` as default would expose unreleased code as the project landing page.
-> For `applications`, `develop` is the active integration branch and the natural target for feature MRs.
+> Every project uses `main` (see [Default Branch Policy][default-branch]). For the packages and the images, `main` reflects the published, stable version visible to external users: setting `develop` as default would expose unreleased code as the project landing page.
 
 #### Branch name template
 
@@ -175,13 +165,12 @@ Branches created from issues follow `{issue-id}-{issue-title}`.
 
 ### Squash commits when merging
 
-- [ ] Do not allow
-- [x] Allow
-  Checkbox is visible and unselected by default.
+- [x] Do not allow
+- [ ] Allow
 - [ ] Encourage
 - [ ] Require
 
-> Developers squash manually via `git rebase -i` before pushing. The option exists as a fallback.
+> A merge request never squashes: a branch is merged with its commits (see [Pull Requests][pull-requests]). A developer squashes their own commits **on their machine**, with `git rebase -i`, before opening the request, and only when it helps.
 
 ### Merge checks
 
@@ -217,7 +206,9 @@ MR %{local_reference}
 
 %{issues}
 ```
-
+>
+> The template is kept for the day a squash is allowed: it is unused while squash is not allowed.
+>
 > `%{approved_by}`, `%{merged_by}`, `%{issues}`, `%{co_authored_by}` are omitted automatically when empty.
 
 ---
@@ -329,3 +320,5 @@ MR %{local_reference}
 
 [handbook]: ../README.md
 [gitlab]: ./README.md
+[default-branch]: ../docs/default-branch-policy.md
+[pull-requests]: ../policies/pull-requests.md

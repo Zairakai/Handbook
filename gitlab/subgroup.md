@@ -107,7 +107,15 @@ Default settings for subgroups (example: **Dockers**). Subgroups inherit root gr
 
 ### Variables
 
-No subgroup-level variables. All CI/CD variables are defined at the root group level and inherited.
+The variables of the root group are inherited (see [Group Settings][group]). Some subgroups add their own, with the secrets protected and masked:
+
+| Subgroup | Variables | For |
+| :--- | :--- | :--- |
+| `php-packages` | `PACKAGIST_TOKEN`, `PACKAGIST_USERNAME`, `FRESHNESS_TOKEN` | The notification of Packagist, and the issues and the updates that the automation opens |
+| `npm-packages` | `FRESHNESS_TOKEN` | The issues and the updates that the automation opens |
+| `dockers` | `DOCKERHUB_TOKEN`, `DOCKERHUB_USERNAME`, `AUTO_REBUILD`, `FRESHNESS_TOKEN` and the versions of the tools of the CI (`*_IMAGE`, `*_VERSION`) | The publication of the images and their rebuild |
+
+A secret is protected: only a protected branch or tag reads it, which is why a release is made from `main` with a tag.
 
 ### Runners
 
@@ -144,3 +152,4 @@ Cache container images from Docker Hub to speed up builds and reduce external ba
 
 [handbook]: ../README.md
 [gitlab]: ./README.md
+[group]: ./group.md
