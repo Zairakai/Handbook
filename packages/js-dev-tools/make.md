@@ -1,10 +1,10 @@
-# Make Targets — js-dev-tools
+# Make Targets - js-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[js-dev-tools][pkg]** › Make Targets
 
 All targets delegate to shell scripts in `scripts/`. Entry point: `core.mk`.
 
-In full-stack PHP + JS projects, these targets are composed into `fullstack.mk` from `laravel-dev-tools` — see [laravel-dev-tools make targets][laravel-make].
+In full-stack PHP + JS projects, these targets are composed into `fullstack.mk` from `laravel-dev-tools` - see [laravel-dev-tools make targets][laravel-make].
 
 ---
 
@@ -70,7 +70,7 @@ In full-stack PHP + JS projects, these targets are composed into `fullstack.mk` 
 
 | Target | Description |
 | :--- | :--- |
-| `make shellcheck` | ShellCheck — 100% compliance required |
+| `make shellcheck` | ShellCheck - 100% compliance required |
 | `make install-shellcheck` | Install ShellCheck |
 
 ---

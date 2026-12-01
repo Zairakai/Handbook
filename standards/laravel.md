@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Coding Standards][standards]** › Laravel
 
-Conventions spécifiques à **Laravel** — applicables aux packages Composer utilisant Laravel et aux applications Laravel. À lire conjointement avec [PHP Standards][php].
+Conventions spécifiques à **Laravel** - applicables aux packages Composer utilisant Laravel et aux applications Laravel. À lire conjointement avec [PHP Standards][php].
 
 ---
 
@@ -10,7 +10,7 @@ Conventions spécifiques à **Laravel** — applicables aux packages Composer ut
 
 ### Controllers
 
-Controllers stay **thin** — they receive a request, delegate to a service or action, and return a response.
+Controllers stay **thin** - they receive a request, delegate to a service or action, and return a response.
 
 ```php
 // ✅ Thin controller
@@ -24,7 +24,7 @@ class UserController extends Controller
     }
 }
 
-// ❌ Fat controller — business logic does not belong here
+// ❌ Fat controller - business logic does not belong here
 class UserController extends Controller
 {
     public function store(Request $request): JsonResponse
@@ -40,7 +40,7 @@ class UserController extends Controller
 
 ### Form Requests
 
-All validation lives in **Form Request** classes — never in controllers:
+All validation lives in **Form Request** classes - never in controllers:
 
 ```php
 class StoreUserRequest extends FormRequest
@@ -84,7 +84,7 @@ final class CreateUser
 ## Eloquent Models
 
 - One model per table, one file per model
-- Use **`$fillable`** — never `$guarded = []`
+- Use **`$fillable`** - never `$guarded = []`
 - Casts for non-string attributes:
 
 ```php
@@ -95,7 +95,7 @@ protected $casts = [
 ];
 ```
 
-- Relationships are methods, not properties — always return the relation object:
+- Relationships are methods, not properties - always return the relation object:
 
 ```php
 public function posts(): HasMany
@@ -116,8 +116,8 @@ Naming convention: `YYYY_MM_DD_HHMMSS_verb_description_table.php`
 2024_05_10_143000_drop_legacy_tokens_table.php
 ```
 
-- Always define `up()` **and** `down()` — migrations must be reversible
-- Never modify an existing migration in production — create a new one
+- Always define `up()` **and** `down()` - migrations must be reversible
+- Never modify an existing migration in production - create a new one
 - Use `after()` to control column order
 
 ---
@@ -141,7 +141,7 @@ Naming convention: `YYYY_MM_DD_HHMMSS_verb_description_table.php`
 | Foreign keys | `singular_table_id` | `user_id`, `blog_post_id` |
 | Indexes | `idx_{table_abbr}_{descriptor}` | `idx_pt_testimonialable` |
 
-### Index Naming — MySQL 64-char limit
+### Index Naming - MySQL 64-char limit
 
 MySQL enforces a **64-character maximum** on all identifiers including index names.
 Laravel auto-generates index names as `{table}_{columns}_index`, which can exceed this
@@ -168,18 +168,18 @@ Prefix rules:
 ## Route Organization
 
 ```php
-// routes/api.php — resource routes
+// routes/api.php - resource routes
 Route::middleware('auth:sanctum')
     ->group(function () {
         Route::apiResource('users', UserController::class);
         Route::apiResource('posts', PostController::class);
     });
 
-// routes/web.php — named routes with dot notation
+// routes/web.php - named routes with dot notation
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 ```
 
-- Always name routes — never hardcode URLs in views or controllers
+- Always name routes - never hardcode URLs in views or controllers
 - Use `apiResource` for JSON APIs, `resource` for web routes
 - Group related routes under a common middleware or prefix
 

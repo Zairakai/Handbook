@@ -6,18 +6,18 @@ Adhering to coding standards ensures a consistent and maintainable codebase acro
 
 ---
 
-## 🌐 General Principles
+## General Principles
 
-- **Indentation**: spaces everywhere (2 or 4 depending on file type — see each standard).
+- **Indentation**: spaces everywhere (2 or 4 depending on file type - see each standard).
 - **Comments**: clear and concise, in English, explaining *why* not *what*.
 - **Naming**: descriptive names in English for files, variables, and functions.
 - **Tools**: always run linters and formatters before committing (`make quality`).
-- **Trailing whitespace**: none — enforced by `.editorconfig`.
-- **Final newline**: always — enforced by `.editorconfig`.
+- **Trailing whitespace**: none - enforced by `.editorconfig`.
+- **Final newline**: always - enforced by `.editorconfig`.
 
 ---
 
-## 📂 Standards by Language / Tool
+## Standards by Language / Tool
 
 | Standard | Description |
 | :--- | :--- |
@@ -27,14 +27,14 @@ Adhering to coding standards ensures a consistent and maintainable codebase acro
 | **[Gitignore][gitignore]** | What to ignore, how to write and comment the file, and the standard block for editors, IDEs and AI assistants. |
 | **[JavaScript / Vue.js][javascript-vue]** | Component structure, Pinia stores, ESLint, Prettier, Vite best practices. |
 | **[Makefile][makefile]** | Syntax, variables, phony targets, and best practices for the unified Make system. |
-| **[PHP][php]** | PSR-12, strict types, naming, PHPStan, Rector, PHPInsights — tout projet PHP. |
-| **[Laravel][laravel]** | Controllers thin, Form Requests, Services, Eloquent, routes — projets Laravel. |
+| **[PHP][php]** | PSR-12, strict types, naming, PHPStan, Rector, PHPInsights - tout projet PHP. |
+| **[Laravel][laravel]** | Controllers thin, Form Requests, Services, Eloquent, routes - projets Laravel. |
 | **[SCSS / CSS / Blade][scss-css-blade]** | Styling conventions enforced by Prettier and ESLint. |
-| **[Testing][testing]** | PHPUnit, Vitest, BATS — structure, naming, coverage 75% minimum, 90% target, annotations. |
+| **[Testing][testing]** | PHPUnit, Vitest, BATS - structure, naming, coverage 75% minimum, 90% target, annotations. |
 
 ---
 
-## 🔧 Enforcement
+## Enforcement
 
 Every project uses the **Unified Make System** provided by the relevant `dev-tools` package:
 
@@ -43,7 +43,7 @@ Every project uses the **Unified Make System** provided by the relevant `dev-too
 | PHP / Laravel | `zairakai/laravel-dev-tools` | `make quality` |
 | JavaScript / Vue | `@zairakai/js-dev-tools` | `make quality` |
 
-The CI pipeline enforces all standards automatically — no merge without a green quality gate.
+The CI pipeline enforces all standards automatically - no merge without a green quality gate.
 
 ---
 

@@ -1,4 +1,4 @@
-# Structure — npm-package
+# Structure - npm-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[npm-package][pkg]** › Structure
 
@@ -113,7 +113,7 @@ The reason for each option is in the [js-dev-tools configs][js-dev-tools-configs
 export {}
 ```
 
-Empty export — replace with actual exports as the package develops. The file header serves as the module-level JSDoc for TypeDoc.
+Empty export - replace with actual exports as the package develops. The file header serves as the module-level JSDoc for TypeDoc.
 
 ---
 
@@ -202,7 +202,7 @@ GEMINI.md
 npm-debug.log*
 ```
 
-`config/dev-tools/` is NOT ignored — published configs are committed and versioned.
+`config/dev-tools/` is NOT ignored - published configs are committed and versioned.
 
 ---
 

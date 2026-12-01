@@ -1,4 +1,4 @@
-# Configs — laravel-dev-tools
+# Configs - laravel-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[laravel-dev-tools][pkg]** › Configs
 
@@ -8,7 +8,7 @@
 
 Three `.neon` configs, each with a distinct role:
 
-### `base.neon` — shared rules
+### `base.neon` - shared rules
 
 Applied by both `app.neon` and `library.neon`.
 
@@ -33,7 +33,7 @@ parameters:
     - '#Call to an undefined method [a-zA-Z0-9_\\]+::[a-zA-Z0-9_]+\(\)\.#'
 ```
 
-### `app.neon` — Laravel applications
+### `app.neon` - Laravel applications
 
 ```neon
 includes:
@@ -48,7 +48,7 @@ parameters:
 
 Use this for full Laravel apps. Activates Larastan for Eloquent type inference.
 
-### `library.neon` — Composer packages
+### `library.neon` - Composer packages
 
 ```neon
 includes:
@@ -61,7 +61,7 @@ parameters:
 
 Use this for packages (no Larastan, `src/` only).
 
-### `package.neon` — laravel-dev-tools own analysis
+### `package.neon` - laravel-dev-tools own analysis
 
 Internal config for analysing this package itself. Not used by consumers.
 
@@ -107,7 +107,7 @@ make phpstan-baseline
 
 ## Rector
 
-### Entry point — `config/rector.php`
+### Entry point - `config/rector.php`
 
 Auto-detects project root (vendor dep vs. own development), locates `rector.base.php`, and calls `RectorBaseConfig::configure()`.
 
@@ -121,7 +121,7 @@ return RectorBaseConfig::configure(
 );
 ```
 
-### Base config — `RectorBaseConfig`
+### Base config - `RectorBaseConfig`
 
 #### Sets applied
 
@@ -139,19 +139,19 @@ Also applies prepared sets: `deadCode`, `codeQuality`, `codingStyle`, `typeDecla
 
 #### Auto-discovered paths
 
-`app/`, `src/`, `tests/` — whichever exist in project root.
+`app/`, `src/`, `tests/` - whichever exist in project root.
 
 #### Skipped by default
 
-- `tests/Fixtures` — fixture files should not be modernized
-- `AddOverrideAttributeToOverriddenMethodsRector` — too noisy
-- `EncapsedStringsToSprintfRector` — breaks readable string interpolation
+- `tests/Fixtures` - fixture files should not be modernized
+- `AddOverrideAttributeToOverriddenMethodsRector` - too noisy
+- `EncapsedStringsToSprintfRector` - breaks readable string interpolation
 
 ---
 
 ## PHPInsights
 
-**Preset:** `laravel` — minimum requirements: quality 80%, complexity 40%, architecture 75%, style 0% (Pint handles style).
+**Preset:** `laravel` - minimum requirements: quality 80%, complexity 40%, architecture 75%, style 0% (Pint handles style).
 
 ### Removed rules (conflicts with Pint or Laravel conventions)
 
@@ -161,8 +161,8 @@ Also applies prepared sets: `deadCode`, `codeQuality`, `codingStyle`, `typeDecla
 | Namespaces | `UseSpacingSniff` | Conflicts with Pint `blank_line_between_import_groups` |
 | Type hints | `DisallowMixedTypeHintSniff`, `PropertyTypeHintSniff` | Too strict for Eloquent |
 | Code analysis | `EmptyStatementSniff` | Sometimes intentional |
-| Yoda | `DisallowYodaComparisonSniff` | Pint enforces yoda — they conflict |
-| Operators | `BinaryOperatorSpacesFixer` | Pint aligns operators — Insights must not interfere |
+| Yoda | `DisallowYodaComparisonSniff` | Pint enforces yoda - they conflict |
+| Operators | `BinaryOperatorSpacesFixer` | Pint aligns operators - Insights must not interfere |
 | Instantiation | `NewWithParenthesesFixer`, `NewWithBracesFixer`, `ClassInstantiationSniff` | Pint enforces `new Class` (no `()`) |
 | Imports | `OrderedImportsFixer` | Pint manages import order |
 | Quotes | `SingleQuoteFixer` | Pint manages quote style |
@@ -192,7 +192,7 @@ Also applies prepared sets: `deadCode`, `codeQuality`, `codingStyle`, `typeDecla
 
 Two PHPUnit configs:
 
-### `config/phpunit-app.xml` — published to projects
+### `config/phpunit-app.xml` - published to projects
 
 ```xml
 <testsuites>
@@ -210,7 +210,7 @@ Two PHPUnit configs:
 </php>
 ```
 
-### `config/phpunit.xml` — laravel-dev-tools own tests
+### `config/phpunit.xml` - laravel-dev-tools own tests
 
 Internal config. Uses `tests/Unit` + `tests/Integration` with `src/` as source.
 

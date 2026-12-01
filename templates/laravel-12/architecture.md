@@ -8,7 +8,7 @@
 
 The template is structured as a **thin-controller JSON API + SPA frontend**:
 
-- Laravel serves a single Blade view as the SPA shell — all rendering is client-side.
+- Laravel serves a single Blade view as the SPA shell - all rendering is client-side.
 - All data flows through a versioned JSON API (`/api/v1/...`).
 - Every PHP file in `app/`, `tests/`, `config/`, `database/`, `routes/`, `stubs/`, and `bootstrap/` carries `declare(strict_types=1)`.
 
@@ -47,7 +47,7 @@ app/
 
 ## Base classes
 
-All domain models must extend one of the three base classes — never directly extend Eloquent or Laravel's `User`.
+All domain models must extend one of the three base classes - never directly extend Eloquent or Laravel's `User`.
 
 | Class | Extends | Traits |
 | :--- | :--- | :--- |
@@ -55,12 +55,12 @@ All domain models must extend one of the three base classes — never directly e
 | `BaseAuthenticatable` | `Illuminate\Foundation\Auth\User` | `BaseTable`, `TraceActivities` |
 | `BasePivot` | `Illuminate\Database\Eloquent\Relations\Pivot` | `BaseTable` |
 
-- `BaseTable` — provides `COLUMNS` constant, `resolveColumn()`, `getTableName()`, and auto-derives table names from the namespace.
-- `TraceActivities` — hooks into model events to log activity via `zairakai/laravel-activity`.
+- `BaseTable` - provides `COLUMNS` constant, `resolveColumn()`, `getTableName()`, and auto-derives table names from the namespace.
+- `TraceActivities` - hooks into model events to log activity via `zairakai/laravel-activity`.
 
 ---
 
-## Table naming — auto-derivation
+## Table naming - auto-derivation
 
 Table names are **auto-derived** from the model namespace by the `BaseTable` trait. No `$table` property or `TABLE_NAME` constant on domain models.
 
@@ -73,22 +73,22 @@ App\Models\Queue\Job        → queue_jobs
 App\Models\Billing\Invoice  → billing_invoices
 ```
 
-Domain models do **not** declare `TABLE_NAME` — it is always auto-resolved.
+Domain models do **not** declare `TABLE_NAME` - it is always auto-resolved.
 
 ---
 
 ## Column resolution
 
-Always use `Model::resolveColumn('logicalKey')` when referencing foreign keys in relations and migrations. Never hardcode FK strings — they will break with prefixed tables.
+Always use `Model::resolveColumn('logicalKey')` when referencing foreign keys in relations and migrations. Never hardcode FK strings - they will break with prefixed tables.
 
 ```php
-// ✅ Correct — resolves to the actual column name
+// ✅ Correct - resolves to the actual column name
 $this->hasMany(Session::class, Session::resolveColumn('userId'));
 
-// ❌ Wrong — hardcoded string, breaks with prefixed tables
+// ❌ Wrong - hardcoded string, breaks with prefixed tables
 $this->hasMany(Session::class, 'user_id');
 
-// ❌ Wrong — foreignKey() generates the wrong name with prefixed tables
+// ❌ Wrong - foreignKey() generates the wrong name with prefixed tables
 $this->hasMany(Session::class, foreignKey: 'user_id');
 ```
 
@@ -134,7 +134,7 @@ public const array COLUMNS = [
 ];
 ```
 
-> `COLUMNS` must be `public const array` — PHPInsights requires public visibility on constants.
+> `COLUMNS` must be `public const array` - PHPInsights requires public visibility on constants.
 
 ---
 

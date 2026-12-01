@@ -2,11 +2,11 @@
 
 > **[Handbook][handbook]** › Policies
 
-Rules and processes that govern **how we work** across all Zairakai projects — versioning, git workflow, and dependency management.
+Rules and processes that govern **how we work** across all Zairakai projects - versioning, git workflow, and dependency management.
 
 ---
 
-## 📋 Documents
+## Documents
 
 | Policy | Description |
 | :--- | :--- |

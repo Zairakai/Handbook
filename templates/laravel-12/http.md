@@ -30,14 +30,14 @@ handleException(Exception $e, string $message): JsonResponse
 
 ## BaseRequest
 
-All Form Request classes extend `BaseRequest`. It overrides two Laravel methods with dual behavior — JSON for AJAX, native Laravel response for Blade:
+All Form Request classes extend `BaseRequest`. It overrides two Laravel methods with dual behavior - JSON for AJAX, native Laravel response for Blade:
 
 | Request type | Detection | `failedValidation()` | `failedAuthorization()` |
 | :--- | :--- | :--- | :--- |
 | AJAX / API | `Accept: application/json` → `expectsJson()` | `422` JSON | `403` JSON |
 | Blade web form | everything else | redirect back + `$errors` in session | `403` HTTP exception (redirect) |
 
-**AJAX — `422` validation response:**
+**AJAX - `422` validation response:**
 
 ```json
 {
@@ -47,7 +47,7 @@ All Form Request classes extend `BaseRequest`. It overrides two Laravel methods 
 }
 ```
 
-**AJAX — `403` authorization response:**
+**AJAX - `403` authorization response:**
 
 ```json
 {
@@ -56,9 +56,9 @@ All Form Request classes extend `BaseRequest`. It overrides two Laravel methods 
 }
 ```
 
-**Blade — validation failure:** Laravel's native `redirect()->back()->withErrors()->withInput()`. Errors are available in templates via `@error('field')`.
+**Blade - validation failure:** Laravel's native `redirect()->back()->withErrors()->withInput()`. Errors are available in templates via `@error('field')`.
 
-**Blade — authorization failure:** Laravel's native `AuthorizationException` (caught by the exception handler → `403` HTML page).
+**Blade - authorization failure:** Laravel's native `AuthorizationException` (caught by the exception handler → `403` HTML page).
 
 > Do not mix the two paths. A request either sends `Accept: application/json` (AJAX) or it does not (web form). Never try to return JSON alongside a redirect.
 
@@ -89,7 +89,7 @@ Route::prefix('v2')->group(base_path('routes/api/v2.php'));
 
 ## TransController
 
-`GET /api/v1/cache/trans/{lang}` — **public by default in the template**.
+`GET /api/v1/cache/trans/{lang}` - **public by default in the template**.
 
 **What it does:**
 
@@ -107,16 +107,16 @@ Route::prefix('v2')->group(base_path('routes/api/v2.php'));
 
 **Why public in the template?**
 
-`lang/` contains UI strings only — labels, button text, error messages. No sensitive data. A public route allows the frontend to load translations before any authentication, which is required for public-facing pages.
+`lang/` contains UI strings only - labels, button text, error messages. No sensitive data. A public route allows the frontend to load translations before any authentication, which is required for public-facing pages.
 
 **It is up to the project to decide the auth strategy.**
 
 The template does not enforce anything beyond the default. Depending on the project's needs, options include:
 
-- **Keep public** — `lang/` stays UI-only, no sensitive strings. Nothing to do.
-- **Add Sanctum** — wrap the route in `auth:sanctum` if all pages are behind login.
-- **Split by subdirectory** — keep `GET /cache/trans/{lang}` public for shared strings, add a separate authenticated route (e.g. `GET /user/trans/{lang}`) for role-specific strings loaded from a different `lang/` path.
-- **Any other organization** — subdomain, versioned namespaces, custom middleware — the controller is a starting point, not a constraint.
+- **Keep public** - `lang/` stays UI-only, no sensitive strings. Nothing to do.
+- **Add Sanctum** - wrap the route in `auth:sanctum` if all pages are behind login.
+- **Split by subdirectory** - keep `GET /cache/trans/{lang}` public for shared strings, add a separate authenticated route (e.g. `GET /user/trans/{lang}`) for role-specific strings loaded from a different `lang/` path.
+- **Any other organization** - subdomain, versioned namespaces, custom middleware - the controller is a starting point, not a constraint.
 
 > The only firm rule: `lang/` files must never contain sensitive or role-specific data as long as the route is public. If they do, protect the route.
 

@@ -1,4 +1,4 @@
-# Configs — js-dev-tools
+# Configs - js-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[js-dev-tools][pkg]** › Configs
 
@@ -16,7 +16,7 @@ Flat config format (`eslint.config.js`). Exported as `@zairakai/js-dev-tools/esl
 | :--- | :--- | :--- |
 | Base JS | `*` | `@eslint/js` recommended |
 | Vue | `*` | `eslint-plugin-vue` flat/strongly-recommended |
-| Prettier compat | `*` | `eslint-config-prettier` (always last — disables conflicting rules) |
+| Prettier compat | `*` | `eslint-config-prettier` (always last - disables conflicting rules) |
 | Base rules | `*` | Custom rules (see below) |
 | TypeScript | `**/*.ts`, `**/*.tsx`, `**/*.vue` | `@typescript-eslint` plugin + parser |
 | Test files | `**/*.test.{js,ts}`, `**/*.spec.{js,ts}`, `**/tests/**/*` | Relaxed `any` + `no-console` |
@@ -28,7 +28,7 @@ Flat config format (`eslint.config.js`). Exported as `@zairakai/js-dev-tools/esl
 | :--- | :--- | :--- |
 | `yoda` | `never` | No yoda comparisons (ESLint default) |
 | `no-unused-vars` | `error` (ignore `^_` prefix) | Silence with `_varName` when intentional |
-| `no-console` | `warn` — allow `warn`, `error`, `info`, `debug` | Prevent leftover `console.log` |
+| `no-console` | `warn` - allow `warn`, `error`, `info`, `debug` | Prevent leftover `console.log` |
 | `eqeqeq` | `always` (except `null`) | No loose equality |
 | `prefer-const` | `error` | Immutable bindings by default |
 | `no-var` | `error` | Always `let`/`const` |
@@ -161,7 +161,7 @@ export default {
 
 ## Vitest
 
-Exported as `@zairakai/js-dev-tools/vitest`. Base config — consumer projects extend it to add plugins (Vue, jsdom, etc.).
+Exported as `@zairakai/js-dev-tools/vitest`. Base config - consumer projects extend it to add plugins (Vue, jsdom, etc.).
 
 ### Base options
 

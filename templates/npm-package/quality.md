@@ -1,4 +1,4 @@
-# Quality & CI — npm-package
+# Quality & CI - npm-package
 
 > **[Handbook][handbook]** › **[Templates][templates]** › **[npm-package][pkg]** › Quality & CI
 
@@ -6,7 +6,7 @@
 
 ## js-dev-tools integration
 
-All tooling is delegated to `@zairakai/js-dev-tools`. The package is a `devDependency` — it brings ESLint, Prettier, Stylelint, Vitest, Knip, Markdownlint, ShellCheck and all their Makefile targets.
+All tooling is delegated to `@zairakai/js-dev-tools`. The package is a `devDependency` - it brings ESLint, Prettier, Stylelint, Vitest, Knip, Markdownlint, ShellCheck and all their Makefile targets.
 
 The `postinstall` hook runs on every `npm install`:
 
@@ -14,7 +14,7 @@ The `postinstall` hook runs on every `npm install`:
 "postinstall": "bash ./node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --silent || true"
 ```
 
-On first install, it publishes config stubs to `config/dev-tools/`. On subsequent installs, published files are hash-protected — user modifications are never overwritten.
+On first install, it publishes config stubs to `config/dev-tools/`. On subsequent installs, published files are hash-protected - user modifications are never overwritten.
 
 ---
 
@@ -103,7 +103,7 @@ variables:
 | `test` | `make test-ci` (Vitest strict + coverage) |
 | `typecheck` | `make typecheck` |
 | `build` | `make build` (tsup) |
-| `publish` | `npm publish` — triggered on git tag only |
+| `publish` | `npm publish` - triggered on git tag only |
 
 ### Versioning in CI
 

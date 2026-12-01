@@ -8,9 +8,9 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `.env.example` | Full template with safe defaults — copy to `.env` for local dev |
+| `.env.example` | Full template with safe defaults - copy to `.env` for local dev |
 | `.env.testing` | SQLite `:memory:`, `array`/`sync` drivers, throttle 1000, Eloquent logging off |
-| `.env.production` | Production template — all sensitive values empty, `SESSION_ENCRYPT=true`, `BCRYPT_ROUNDS=14` |
+| `.env.production` | Production template - all sensitive values empty, `SESSION_ENCRYPT=true`, `BCRYPT_ROUNDS=14` |
 
 ### Seeding variables (`.env.example` and `.env.testing`)
 
@@ -49,7 +49,7 @@ public function boot(): void
 }
 ```
 
-> Always use `$this->app->environment('production')` — not `->isProduction()`. The `isProduction()` method is not defined on the `Contracts\Foundation\Application` interface and will cause a PHPStan error at max level.
+> Always use `$this->app->environment('production')` - not `->isProduction()`. The `isProduction()` method is not defined on the `Contracts\Foundation\Application` interface and will cause a PHPStan error at max level.
 
 ---
 
@@ -83,7 +83,7 @@ Config files reference model methods instead of hardcoded strings to stay consis
 
 ---
 
-## API throttle — `config/api.php`
+## API throttle - `config/api.php`
 
 ```php
 return [
@@ -96,7 +96,7 @@ return [
 
 ---
 
-## PHPInsights — `config/dev-tools/insights.php`
+## PHPInsights - `config/dev-tools/insights.php`
 
 Rules excluded from the base config (conflicts with Pint or Eloquent):
 
@@ -105,7 +105,7 @@ Rules excluded from the base config (conflicts with Pint or Eloquent):
 | `ClassDefinitionFixer` | Conflicts with Pint `single_line_empty_body` |
 | `ForbiddenPublicPropertySniff` | Eloquent requires `public $timestamps`, `public $incrementing`, etc. |
 | `ReturnTypeHintSniff` | Cannot understand Eloquent generics (`HasMany<Model, $this>`) |
-| `UseSpacingSniff` | Conflicts with Pint `blank_line_between_import_groups` — Pint wins |
+| `UseSpacingSniff` | Conflicts with Pint `blank_line_between_import_groups` - Pint wins |
 
 > `config/insights.php` must **not** exist. PHPInsights is pointed to `config/dev-tools/insights.php` via the `INSIGHTS_CONFIG` variable in `scripts/insights.sh`. Having both will cause the wrong config to be used.
 
@@ -113,9 +113,9 @@ Rules excluded from the base config (conflicts with Pint or Eloquent):
 
 ## Markdownlint
 
-- `config/dev-tools/.markdownlint.json` — project config (committed, customizable).
-- `.markdownlint.json` at root — extends `./config/dev-tools/.markdownlint.json` for IDE/extension support.
-- `config/dev-tools/.markdownlintignore` — excludes `.cache/`, `.git/`, `node_modules/`, etc.
+- `config/dev-tools/.markdownlint.json` - project config (committed, customizable).
+- `.markdownlint.json` at root - extends `./config/dev-tools/.markdownlint.json` for IDE/extension support.
+- `config/dev-tools/.markdownlintignore` - excludes `.cache/`, `.git/`, `node_modules/`, etc.
 
 Both root files are required: the IDE extension looks for config at the root, while `make markdownlint` uses `resolve_config` which also finds the root file first.
 

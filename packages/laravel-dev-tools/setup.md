@@ -1,4 +1,4 @@
-# Setup — laravel-dev-tools
+# Setup - laravel-dev-tools
 
 > **[Handbook][handbook]** › **[Packages][packages]** › **[laravel-dev-tools][pkg]** › Setup
 
@@ -26,7 +26,7 @@ bash vendor/zairakai/laravel-dev-tools/scripts/setup-package.sh --fullstack
 # Force overwrite (backs up existing files first)
 bash vendor/zairakai/laravel-dev-tools/scripts/setup-package.sh --force
 
-# Silent mode (used by composer post-install — errors only)
+# Silent mode (used by composer post-install - errors only)
 bash vendor/zairakai/laravel-dev-tools/scripts/setup-package.sh --silent
 ```
 
@@ -34,7 +34,7 @@ bash vendor/zairakai/laravel-dev-tools/scripts/setup-package.sh --silent
 
 ## Publish targets
 
-`--publish` deploys configs to `config/dev-tools/` so they can be customized per project. Published files are hash-protected — they will not be overwritten on subsequent runs unless you use `--force`.
+`--publish` deploys configs to `config/dev-tools/` so they can be customized per project. Published files are hash-protected - they will not be overwritten on subsequent runs unless you use `--force`.
 
 | Key | Source | Destination |
 | :--- | :--- | :--- |
@@ -142,7 +142,7 @@ The `commit-msg` hook enforces:
 
 ---
 
-## Composer plugin — DevToolsPlugin
+## Composer plugin - DevToolsPlugin
 
 Runs on every `composer install` / `composer update`:
 

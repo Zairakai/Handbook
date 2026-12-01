@@ -46,7 +46,7 @@ public function test_home_returns_200(): void
          ->assertOk();
 }
 
-// ❌ Will fail — Vite manifest not found in test environment
+// ❌ Will fail - Vite manifest not found in test environment
 public function test_home_returns_200(): void
 {
     $this->get('/')->assertOk();
@@ -107,21 +107,21 @@ describe('useI18nStore', () => {
 })
 ```
 
-Always call `setActivePinia(createPinia())` in `beforeEach` — Pinia stores are stateful and must be reset between tests.
+Always call `setActivePinia(createPinia())` in `beforeEach` - Pinia stores are stateful and must be reset between tests.
 
-### Covered cases — `i18n.test.ts`
+### Covered cases - `i18n.test.ts`
 
 | Test | Verifies |
 | :--- | :--- |
 | `has correct initial state` | `locale === defaultLocale`, `loaded === false` |
 | `loads a locale and marks store as loaded` | fetch called once, `loaded === true`, `locale === 'fr'` |
 | `falls back to fallbackLocale for unknown locale` | `locale === fallbackLocale` when unknown locale passed |
-| `does not fetch again if locale already loaded` | cache hit — `fetch` called exactly once on second call |
+| `does not fetch again if locale already loaded` | cache hit - `fetch` called exactly once on second call |
 | `does not mark as loaded if fetch fails` | `loaded` stays `false` on HTTP error |
 
 ### Configuration
 
-- Config: `config/dev-tools/vitest.config.js` — extends `@zairakai/js-dev-tools` base + Vue plugin + jsdom environment.
+- Config: `config/dev-tools/vitest.config.js` - extends `@zairakai/js-dev-tools` base + Vue plugin + jsdom environment.
 - Invoked via `make js-test` → `scripts/test.sh` → `vitest run --config config/dev-tools/vitest.config.js`.
 - Coverage (CI): `make js-test-ci` → adds `--coverage` → reports in `build/coverage/`.
 
@@ -158,7 +158,7 @@ Routes are checked from `artisan route:list --json` output. Slashes in route URI
 run bash -c "php artisan route:list --json | grep 'v1\/health'"
 assert_success
 
-# ❌ Wrong — unescaped slash will not match
+# ❌ Wrong - unescaped slash will not match
 run bash -c "php artisan route:list --json | grep 'v1/health'"
 ```
 

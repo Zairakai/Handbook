@@ -71,7 +71,7 @@ All CSS classes follow the **BEM** (Block, Element, Modifier) methodology:
 ```
 
 - **Maximum nesting depth**: 3 levels
-- **Use `&` for BEM elements and modifiers** — never write full class names inside a rule
+- **Use `&` for BEM elements and modifiers** - never write full class names inside a rule
 - **Variables**: use CSS custom properties (`--color-primary`) over SCSS variables for runtime theming
 
 ### Properties Order
@@ -129,7 +129,7 @@ The order is enforced by Stylelint (`stylelint-order`), and `--fix` applies it.
 
 - **2 spaces** indentation (same as HTML)
 - Use **Blade components** (`<x-component />`) over raw HTML for reusable UI
-- Keep logic out of Blade — use `@php` only as a last resort
+- Keep logic out of Blade - use `@php` only as a last resort
 - Use `{{ }}` for escaped output, `{!! !!}` only for trusted HTML
 
 ```html

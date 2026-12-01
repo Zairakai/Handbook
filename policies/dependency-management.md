@@ -86,7 +86,7 @@ make security-audit
 
 ### Patch and minor updates
 
-Apply regularly — at least once per sprint, and right away for a security advisory. These are low-risk and keep the project current.
+Apply regularly - at least once per sprint, and right away for a security advisory. These are low-risk and keep the project current.
 
 ### Major updates
 
