@@ -134,13 +134,13 @@ The order is enforced by Stylelint (`stylelint-order`), and `--fix` applies it.
 
 ```html
 <x-layout.card :title="$article->title">
-    <x-content.paragraph>
-        {{ $article->excerpt }}
-    </x-content.paragraph>
+  <x-content.paragraph>
+    {{ $article->excerpt }}
+  </x-content.paragraph>
 
-    <x-form.button href="{{ route('articles.show', $article) }}">
-        Read more
-    </x-form.button>
+  <x-form.button href="{{ route('articles.show', $article) }}">
+    Read more
+  </x-form.button>
 </x-layout.card>
 ```
 

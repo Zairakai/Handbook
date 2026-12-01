@@ -43,7 +43,7 @@ At Zairakai, we don't compromise on quality:
 - **No breaking changes** without major version bump.
 - **No merge** without green quality gate (`make quality`).
 - **No commit** without ticket reference.
-- **No squash**: merge commits only, so that the history of each branch stays readable.
+- **No squash in a merge request**: merge commits only, so that the history of each branch stays readable. Squashing your own commits on your machine, before the request, is your call.
 - **No tag** from a contributor: version tags are reserved for maintainers ([Versioning][versioning]).
 
 ---

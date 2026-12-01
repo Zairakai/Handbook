@@ -86,7 +86,7 @@ Previously, callers had to manage driver-specific serialization manually.
 
 ### Closing issues
 
-Reference resolved issues in the footer - GitLab will automatically close them on merge:
+Reference resolved issues (see [Tickets][tickets]) in the footer - GitLab will automatically close them on merge:
 
 ```bash
 Closes #234
@@ -166,6 +166,12 @@ Draft: feat(auth): #102 add OAuth2 provider support
 
 ---
 
+## Signed Commits and Tags
+
+Commits and tags are **signed** (`git commit -S`, an annotated tag with `git tag -a` and `tag.gpgSign`): the signature shows on GitLab as verified. The automation signs its own commits and tags with a dedicated key (see [Dependency Management][dependency-management]), and refuses to tag without it.
+
+---
+
 ## Tags & Releases
 
 Version tags (`1.2.3`) are **reserved for maintainers** - contributors must not push tags. Any tag pushed by a non-maintainer will be deleted.
@@ -190,4 +196,6 @@ The `pre-push` hook runs the quality gate before pushing - no broken code reache
 [handbook]: ../README.md
 [policies]: ./README.md
 [versioning]: ./versioning.md
+[dependency-management]: ./dependency-management.md
+[tickets]: ./tickets.md
 [Conventional Commits]: https://www.conventionalcommits.org/

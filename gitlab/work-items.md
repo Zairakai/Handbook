@@ -6,34 +6,32 @@ Standard for using GitLab Work Items across the Zairakai organization.
 
 ---
 
-## Plan Constraint
+## Your GitLab plan
 
-> The Zairakai group is on the **GitLab Free plan**.  
-> **Epic** (Work Item type) requires **Premium or higher** - it is not available on Free.  
-> The hierarchy on Free is: **Issue → Task** only.  
-> Until plan upgrade, multi-issue grouping is handled via a dedicated tracking Issue (see [Tracking Issues](#tracking-issues) below).
+> What is available depends on your GitLab subscription: check yours.  
+> The **Epic** Work Item type requires **Premium or higher**. Without it, the hierarchy is **Issue → Task** only, and several Issues that share a goal are grouped by a dedicated tracking Issue (see [Tracking Issues](#tracking-issues) below).
 
 ---
 
 ## Overview
 
-Work Items are the unified model underlying all GitLab tracking entities. Types available on the Free plan:
+Work Items are the unified model underlying all GitLab tracking entities. The types, and the plan that has them:
 
-| Type | Available | Purpose | Scope |
+| Type | Plan | Purpose | Scope |
 | ---- | --------- | ------- | ----- |
-| **Issue** | Free | Unit of work with a defined outcome | Single feature, bug fix, task deliverable |
-| **Task** | Free | Atomic sub-step of an Issue | Checklist item with an owner, state, and due date |
+| **Issue** | All plans | Unit of work with a defined outcome | Single feature, bug fix, task deliverable |
+| **Task** | All plans | Atomic sub-step of an Issue | Checklist item with an owner, state, and due date |
 | **Epic** | Premium+ | Group a set of related Issues around a single goal | Multi-sprint chantier, major feature, broad refactor |
 
 Other types (Objective, Key Result, Ticket, Incident) are not used.
 
-When the group upgrades to Premium, Epics replace tracking Issues with no migration cost - Issues referenced in the tracking Issue description become the Epic children.
+When your plan includes Epics (Premium), Epics replace tracking Issues with no migration cost - Issues referenced in the tracking Issue description become the Epic children.
 
 ---
 
 ## Tracking Issues
 
-On the Free plan, use a **tracking Issue** as an Epic placeholder when multiple Issues share a single goal.
+Without Epics, use a **tracking Issue** as an Epic placeholder when multiple Issues share a single goal.
 
 ### Rules
 
@@ -64,18 +62,18 @@ On the Free plan, use a **tracking Issue** as an Epic placeholder when multiple 
 
 ## Hierarchy
 
-**Free plan (current)**
+### Without Epics (Free plan)
 
-```
+```text
 Tracking Issue  (Epic placeholder - free text, no native hierarchy)
  └── Issue  (referenced via #id in tracking Issue description)
        └── Task
              └── Task  (nested, up to 2 levels max)
 ```
 
-**Premium (when upgraded)**
+### With Epics (Premium)
 
-```
+```text
 Epic
  └── Issue
        └── Task
@@ -156,18 +154,7 @@ Work Item types integrate with boards as follows:
 
 No new board type is required. Existing boards continue to work.
 
-### Board standard per project type
-
-**Applications** (daemon, nexus, aurora) - board name: **Sprint Board** - 6 columns:
-
-| Column | Label |
-| ------ | ----- |
-| Discussion | `Status::Discussion` |
-| Ready | `Status::Ready` |
-| In Progress | `Status::In Progress` |
-| In Review | `Status::In Review` |
-| Blocked | `Status::Blocked` |
-| On Hold | `Status::On Hold` |
+### Board standard
 
 **Packages** (PHP, NPM) - board name: **Workflow** - 4 columns:
 
@@ -182,13 +169,13 @@ Open = to do. Closed = done. No extra columns needed.
 
 ### Sprint tracking
 
-On the Free plan, **milestones** serve as sprints. No sprint labels are used.
+**Milestones** serve as sprints (the Free plan has no iterations). No sprint labels are used.
 
 Workflow:
 
 1. Create a milestone `Sprint N - YYYY-MM-DD` on the project.
 2. Assign issues to the milestone - these are the sprint candidates.
-3. Filter the Sprint Board by milestone for a sprint-scoped Kanban view.
+3. Filter the board by milestone for a sprint-scoped Kanban view.
 4. Close the milestone when all assigned issues are closed.
 
 `Priority::High` / `Priority::Critical` express urgency within the backlog.  
@@ -196,10 +183,10 @@ Workflow:
 
 ### Board scope limitation
 
-Filtering an Issue Board by milestone **permanently** requires **GitLab Premium**.  
+Filtering an Issue Board by milestone **permanently** depends on your plan (it requires **GitLab Premium**).  
 On the Free plan, the milestone filter on a board is session-scoped - it resets when navigating away.
 
-**Free plan workaround - `Sprint::Current` label**
+**Workaround without the permanent filter - `Sprint::Current` label**
 
 1. Create a `Sprint::Current` label on the project (standalone, no scope).
 2. At sprint start: assign `Sprint::Current` to all sprint issues.
@@ -213,38 +200,13 @@ The board still requires a manual milestone filter for the Kanban layout - two c
 
 ---
 
-## Saved Views
-
-Standard saved views created on all application projects (daemon, nexus, aurora):
-
-| View | Filter | Sort |
-| ---- | ------ | ---- |
-| Blocked | `Status::Blocked` | Priority desc |
-| In Progress | `Status::In Progress` | Updated desc |
-| To Review | `Status::In Review` | Updated desc |
-| Backend | `Area::Backend` | Priority desc |
-| Frontend | `Area::Frontend` | Priority desc |
-
-Additional views per project:
-
-| Project | View | Filter | Sort |
-| ------- | ---- | ------ | ---- |
-| daemon | Ready | `Status::Ready` | Priority desc |
-| daemon | Twitch | `Area::Twitch` | Priority desc |
-| daemon | Discord | `Area::Discord` | Priority desc |
-| daemon | Overlay | `Area::Overlay` | Priority desc |
-
-Package projects do not have saved views - the Workflow board covers their needs.
-
----
-
 ## Naming Conventions
 
 ### Epics
 
 Use the goal as the title, not the solution:
 
-```
+```text
 # Good
 OAuth2 integration - Twitch + Discord providers
 
@@ -256,7 +218,7 @@ Add OAuthController and refactor AuthService
 
 Use imperative mood, describe the outcome:
 
-```
+```text
 # Good
 Add PDF export for CV profiles
 
@@ -268,7 +230,7 @@ PDF stuff / export feature
 
 Imperative, specific, fits on one line:
 
-```
+```text
 # Good
 Extract PdfExportService from ResumeController
 Write unit tests for PdfExportService::generate()

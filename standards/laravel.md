@@ -2,7 +2,7 @@
 
 > **[Handbook][handbook]** › **[Coding Standards][standards]** › Laravel
 
-Conventions spécifiques à **Laravel** - applicables aux packages Composer utilisant Laravel et aux applications Laravel. À lire conjointement avec [PHP Standards][php].
+Conventions specific to **Laravel**, for the Composer packages that use Laravel and for the Laravel applications. Read it together with [PHP Standards][php].
 
 ---
 
@@ -159,6 +159,7 @@ $table->nullableMorphs('testimonialable', 'idx_pt_testimonialable');
 ```
 
 Prefix rules:
+
 - `idx_` - regular index (including polymorphic morph indexes)
 - Table abbreviation: initials of the table name (`pt` for `profile_testimonials`)
 - Never use `fk_` for morph indexes - they are not foreign key constraints

@@ -73,49 +73,40 @@ The pipeline checks the tag against the version of the base image and fails when
 
 ### 1. Prepare
 
-```bash
-# Create a release branch if needed
-git checkout -b chore/#TICKET-release-3.2.1
+The features and the fixes are merged into `develop`, one at a time, each with a green pipeline. When the batch is done, one merge request brings `develop` into `main` (see [Pull Requests][pull-requests]).
 
-# Bump version in the relevant manifest
-# PHP: composer.json (no "version" field - Packagist reads the tag)
-# NPM: package.json
-npm version patch   # or minor / major
-```
+There is no version to bump by hand: the version is the tag. For a Composer package Packagist reads the tag, and for an npm package the pipeline writes the tag in `package.json` before it publishes.
 
-### 2. README & Badges Check
+### 2. README and badges check
 
-Before tagging, verify `README.md` reflects the new version:
+Before tagging, verify that `README.md` reflects the new version:
 
-- PHP version badge matches the `require.php` constraint in `composer.json`
-- Laravel version badge matches the `require.illuminate/*` or `require.laravel/framework` constraint
-- Any other version references in the README (stack table, description) are accurate
+- the PHP version badge matches the `require.php` constraint in `composer.json`,
+- the Laravel version badge matches the `require.illuminate/*` or `require.laravel/framework` constraint,
+- any other version reference in the README (stack table, description) is accurate.
 
-This applies to **every package** in the release chain - if `laravel-dev-tools` is bumped, all downstream packages that bump in turn must also be checked.
+This applies to **every package** of the release chain: if `laravel-dev-tools` is bumped, all downstream packages that bump in turn must also be checked.
 
-### 3. Quality Gate
+### 3. Quality gate
 
 ```bash
-make quality && make test-all
+make ci
 ```
 
 The pipeline must be **100% green** before tagging.
 
-### 4. Tag and Push
+### 4. Tag and push
 
-```bash
-git tag -a 3.2.1 -m "3.2.1"
-git push origin 3.2.1
-```
+A maintainer tags `main` (see [Creating a tag](#creating-a-tag)). The tag is annotated, with the message `X.Y.Z`.
 
 ### 5. Publish
 
 | Ecosystem | Trigger | Registry |
 | :--- | :--- | :--- |
-| PHP (Composer) | Git tag pushed → GitLab CI auto-notifies Packagist | [packagist.org] |
-| NPM | Git tag pushed → GitLab CI runs `npm publish` | [npmjs.com] |
+| PHP (Composer) | Git tag pushed: GitLab CI notifies Packagist | [packagist.org] |
+| npm | Git tag pushed: GitLab CI runs `npm publish --provenance` | [npmjs.com] |
 
-No manual publish - the CI pipeline handles it on tag.
+No manual publish: the pipeline handles it on tag. npm publishes by **trusted publishing**: npm trusts the project and the job, and an OIDC token authenticates the publication, so **no npm token is stored anywhere**. npm accepts only the shared runners of GitLab.com for this, so the publication job is the only one that uses them.
 
 ---
 
@@ -154,25 +145,9 @@ git ls-remote --tags origin 3.2.1   # it must be listed
 ```
 
 - A tag is **annotated**, with a message. When `tag.gpgSign` is set, `git tag 3.2.1` alone fails with `no tag message?`.
+- Only a maintainer creates a version tag (see [Default Branch Policy][default-branch]).
 - The pipeline of `main` must be green before tagging, and the pipeline of the tag runs the publication: check it.
-- A published tag is never moved or reused. A release found wrong is replaced by a new version, and the wrong one is removed.
-
----
-
-## Automatic versioning of datasets
-
-The projects that publish data (`French-postal-code`, the builder, and `French-Postal-Code-Package`) choose the version from **what changed**, so that it can be automated:
-
-| Segment | Builder | Package |
-| :--- | :--- | :--- |
-| **Z** | Only the points of the BAN changed (`latitude`, `longitude`, `address_count`) | The builder went up by a Z, or a fix of the code |
-| **Y** | A file of INSEE (COG) or La Poste is newer than the last release. Z goes back to 0 | The builder went up by a Y |
-| **X** | The schema of the files changed (a column) | The layout of the files changed, or a supported version is dropped |
-
-- **Builder**: the workflow `Watch sources` checks the sources every day, and every Monday it starts a control build for the points of the BAN. The workflow `Build dataset` restores the SQL of the latest release, updates it, checks the identifiers and the schemas, and creates a **draft** release only if its export differs from the baseline release in any column. It chooses Y or Z by asking whether a source is newer. The maintainer publishes the draft: this is the single manual step.
-- **Package**: the publication starts the workflow `Update data`. The manifest of `data/` holds `builder_release`. The workflow `Release data` compares it with the one of the last tag: a new Y gives a minor release, a new Z a patch release, and a new X stops the workflow and says why (a major release is tagged by hand). These tags are signed with a dedicated key (secret `GPG_PRIVATE_KEY`, identity in the variables `RELEASE_SIGNER_NAME` and `RELEASE_SIGNER_EMAIL`).
-- The versions of the package and of the builder are not the same number: a fix of the code is a patch of the package only.
-- The Table Schemas read by data.gouv.fr are the files of the branch `schemas` of the builder. The build checks the CSV files against them, and the publication writes the version of the release in their field `version`.
+- A published tag is never moved or reused. A release found wrong is replaced by a new version, and the wrong one is removed (see [Incidents][incidents]).
 
 ---
 
@@ -216,3 +191,7 @@ Each release body is built from the Conventional Commits between the previous ta
 [semver]: https://semver.org/
 [packagist.org]: https://packagist.org
 [npmjs.com]: https://www.npmjs.com
+[git-rules]: ./git-rules.md
+[incidents]: ./incidents.md
+[pull-requests]: ./pull-requests.md
+[default-branch]: ../docs/default-branch-policy.md

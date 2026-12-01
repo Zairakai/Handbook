@@ -80,7 +80,7 @@ const toggle = () => { isOpen.value = !isOpen.value }
 - Use **`<script setup>`** (Composition API) - not Options API for new components
 - **One component per file**, filename matches component name (`UserCard.vue`)
 - **Props**: always typed, required or with default
-- **Events**: prefix with `on` in parent (`@onSubmit`) and emit as `submit` in child
+- **Events**: the child emits a plain name (`submit`), and the parent names its handler with an `on` prefix (`@submit="onSubmit"`)
 - **Scoped styles**: always use `scoped` on `<style>`
 
 ---
@@ -161,11 +161,11 @@ function getUser(id: number): Promise<User> {
 ## Make Commands Reference
 
 ```bash
-make quality      # Full gate: eslint + prettier + typecheck + stylelint + markdownlint
-make quality-fix  # Fix all auto-fixable issues
+make quality      # Full gate: markdownlint + ShellCheck + ESLint + Prettier + Stylelint + Knip
+make quality-fix  # Fix what can be fixed: ESLint, Stylelint, Prettier, markdownlint
 make eslint       # Run ESLint
 make prettier     # Check formatting
-make typecheck    # TypeScript type checking
+make typecheck    # TypeScript type checking (not part of quality)
 make stylelint    # CSS/SCSS linting
 make knip         # Unused exports/dependencies check
 make test         # Vitest unit tests
@@ -176,13 +176,13 @@ make markdownlint # Markdown lint
 
 ---
 
-[ESLint]: https://eslint.org/
-[Prettier]: https://prettier.io/
-[Stylelint]: https://stylelint.io/
-[TypeScript]: https://www.typescriptlang.org/
 **[Back to Coding Standards][standards]**
 
 [handbook]: ../README.md
 [standards]: ./README.md
+[ESLint]: https://eslint.org/
+[Prettier]: https://prettier.io/
+[Stylelint]: https://stylelint.io/
+[TypeScript]: https://www.typescriptlang.org/
 [Knip]: https://knip.dev/
 [Vitest]: https://vitest.dev/

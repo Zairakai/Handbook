@@ -147,6 +147,17 @@ Both SSH and HTTP(S)
 - [ ] Maintainer
 - [x] Developer
 
+**Variables of the group** (inherited by every subgroup and project; the secrets are protected and masked):
+
+| Variable | For |
+| :--- | :--- |
+| `GITLAB_TOKEN`, `GITLAB_USERNAME` | The automation: GitLab API (merge requests, issues, cascade) |
+| `GPG_PRIVATE_KEY_B64`, `RELEASE_SIGNER_NAME`, `RELEASE_SIGNER_EMAIL` | The signature of the commits and of the tags of the automation |
+| `VERSION_TAG_REGEX` | The format that a version tag must have |
+| `NTFY_URL` | The alerts of the automation |
+| `AUTO_FIX` | Starts an update at once for a high or critical advisory |
+| `ISSUE_ASSIGNEE_ID` | Who the issues opened by the automation are assigned to |
+
 ### Runners
 
 - [ ] Enable instance runners for this group

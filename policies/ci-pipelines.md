@@ -54,6 +54,10 @@ The version comes from the git tag only. No manual bump in a config file: the pi
 
 No secret in a pipeline file: tokens and keys come from CI/CD variables (or `CI_JOB_TOKEN` for the project's own registry).
 
+- A secret is a **protected** and **masked** variable, set on the group and not on the project: only a protected branch or tag can read it (see [Group Settings][group] and [Subgroup Settings][subgroup]).
+- A secret that can be avoided is: npm packages are published by trusted publishing, with an OIDC token and no stored npm token.
+- A variable that holds a secret is never displayed in the pipeline. The rules of keeping, renewing and revoking a secret are in [Secrets and Tokens][secrets].
+
 ---
 
 **[Back to Policies][policies]**
@@ -63,3 +67,6 @@ No secret in a pipeline file: tokens and keys come from CI/CD variables (or `CI_
 [pull-requests]: ./pull-requests.md
 [dependency-management]: ./dependency-management.md
 [versioning]: ./versioning.md
+[secrets]: ./secrets.md
+[group]: ../gitlab/group.md
+[subgroup]: ../gitlab/subgroup.md
